@@ -1,0 +1,44 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Environments
+env/
+.venv/
+venv/
+*.env
+.env
+
+# Django specific
+db.sqlite3
+media/
+staticfiles/
+
+# Logs
+*.log
+
+# IDE / Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# OS junk files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tests / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Packaging / Build
+build/
+dist/
+*.egg-info/
+
+# Node (if present)
+node_modules/

@@ -1,0 +1,1477 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+
+<title>Zecurix | {% block title %}Cyber Awareness Platform{% endblock %}</title>
+<meta name="description" content="Zecurix - Leading Cyber Awareness Platform offering top-notch cybersecurity training, compliance solutions, and auditing services to protect your organization.">
+<meta name="keywords" content="Cybersecurity, Cyber Awareness, Security Training, Compliance Solutions, Auditing Services, ISO Certifications, Zecurix">
+<meta name="author" content="Zecurix">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:title" content="Zecurix | Cyber Awareness Platform" />
+<meta property="og:description" content="Protect your business with Zecurix’s comprehensive cybersecurity training and auditing solutions." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.zecurix.com/" />
+<meta property="og:image" content="https://www.zecurix.com/static/imges/zecurix-logo.jpeg" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Zecurix | Cyber Awareness Platform" />
+<meta name="twitter:description" content="Protect your business with Zecurix’s comprehensive cybersecurity training and auditing solutions." />
+<meta name="twitter:image" content="https://www.zecurix.com/static/imges/zecurix-logo.jpeg" />
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+
+.hero-section {
+  background-color: #0b0f2f;
+  color: #ffffff;
+  {% comment %} height:55vh; {% endcomment %}
+  border-bottom: 4px solid #f36f21;
+}
+
+.hero-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.text-orange {
+  color: #f36f21;
+}
+
+.hero-subtext {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+}
+
+.btn-orange {
+  background-color: #f36f21;
+  border: none;
+  color: white;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.btn-orange:hover {
+  background-color: #d85e1b;
+}
+
+.btn-outline-light {
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-outline-light:hover {
+  background-color: #ffffff;
+  color: #0b0f2f;
+}
+
+.hero-image {
+  max-height: 360px;
+}
+
+/* Button Style - Orange (Primary CTA) */
+  .btn-orange {
+    background-color: #f36f21;
+    border: none;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 0.4rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-orange:hover {
+    background-color: #d85e1b;
+    color: #fff;
+  }
+
+  /* Section: Who We Are */
+  #who-we-are {
+    background-color: #f8f9fb;
+  }
+
+  #who-we-are h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #002f50;
+  }
+
+  #who-we-are p {
+    font-size: 1rem;
+    color: #4a4a4a;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    #who-we-are h2 {
+      font-size: 1.6rem;
+    }
+
+    #who-we-are p {
+      font-size: 0.95rem;
+    }
+
+    /* Hide illustration image */
+    #who-we-are .d-none.d-lg-block {
+      display: none !important;
+    }
+  }
+  .icon-orange {
+    color: #f36f21;
+  }
+
+  .icon-size {
+    width: 40px;
+    height: 40px;
+  }
+
+  .service-card {
+    background-color: #12183f;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+  /* Flip Card Base */
+.flip-card {
+  perspective: 1000px;
+  height: 240px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+/* Front & Back Face */
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  padding: 1rem;
+  backface-visibility: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Front Side */
+.flip-front {
+  background-color: #ffffff;
+  color: #0b0f2f;
+  z-index: 2;
+}
+
+/* Back Side */
+.flip-back {
+  background-color: #f36f21;
+  color: #ffffff;
+  transform: rotateY(180deg);
+}
+
+/* Icon Styling */
+.flip-front i {
+  font-size: 2rem;
+  color: #f36f21;
+  margin-bottom: 0.5rem;
+}
+
+/* Text Styling */
+.flip-front h6,
+.flip-back h6 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.flip-front p,
+.flip-back p {
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.custom-hrm-btn {
+  background-color: #f36f21;
+  color: #fff;
+  padding: 0.6rem 1.6rem;
+  font-weight: 500;
+  border-radius: 50px;
+  border: none;
+  transition: background-color 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.custom-hrm-btn:hover {
+  background-color: #d95d1a;
+  text-decoration: none;
+  color: #fff;
+}
+.custom-hrm-btn {
+  background-color: #f36f21;
+  color: #fff;
+  padding: 0.6rem 1.6rem;
+  font-weight: 500;
+  border-radius: 50px;
+  border: none;
+  transition: background-color 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.custom-hrm-btn:hover {
+  background-color: #d95d1a;
+  text-decoration: none;
+  color: #fff;
+}
+.flip-card {
+  perspective: 1000px;
+  height: 240px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  padding: 1rem;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.flip-front {
+  background-color: #ffffff;
+  color: #0b0f2f;
+  z-index: 2;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.benefits-section {
+  background-color: #f8f9fb; /* Soft light tone */
+  padding: 60px 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: #495057;
+  line-height: 1.7;
+}
+
+.benefit-list li {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 15px;
+  position: relative;
+  padding-left: 28px;
+}
+
+.benefit-list li i {
+  color: #f36f21;
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 1.2rem;
+}
+
+.btn-orange {
+  background-color: #f36f21;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-orange:hover {
+  background-color: #d85f1d;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .benefits-section .row {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .benefit-list li {
+    padding-left: 24px;
+    font-size: 0.95rem;
+  }
+}
+
+.text-orange {
+  color: #f36f21;
+}
+
+section.bg-light {
+  background-color: #f8f9fb;
+}
+
+section.bg-light h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: #0b0f2f;
+}
+
+section.bg-light p,
+section.bg-light li {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+section.bg-light .btn-outline-dark {
+  border-color: #0b0f2f;
+  color: #0b0f2f;
+}
+
+section.bg-light .btn-outline-dark:hover {
+  background-color: #0b0f2f;
+  color: #fff;
+}
+
+.text-orange {
+  color: #f36f21;
+}
+
+.btn-orange {
+  background-color: #f36f21;
+  color: #fff;
+  border: none;
+}
+
+.btn-orange:hover {
+  background-color: #d95d12;
+  color: #fff;
+}
+
+.why-zecurix-section h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.why-zecurix-section p,
+.why-zecurix-section li {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.client-logo {
+  max-height: 60px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.client-logo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.zecurix-stack-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.zecurix-stack-section ul li {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.zecurix-stack-section i {
+  font-size: 1.1rem;
+}
+
+.industry-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #ffffff;
+}
+
+.industry-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.07);
+}
+
+.industry-card img {
+  filter: grayscale(100%) brightness(0.7);
+  transition: filter 0.3s ease;
+}
+
+.industry-card:hover img {
+  filter: none;
+}
+
+.feature-box {
+  transition: all 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.06);
+}
+
+.feature-box img {
+  filter: grayscale(100%) brightness(0.8);
+  transition: filter 0.3s ease;
+}
+
+.feature-box:hover img {
+  filter: none;
+}
+
+
+</style>
+{% endblock %}
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero-section py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Text Content -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h1 class="hero-title mb-3">Secure Your Digital Future with <span class="text-orange">Zecurix</span></h1>
+        <p class="hero-subtext mb-4">
+          From enterprise-grade cybersecurity audits to ISO compliance and training — we help you stay secure, certified, and one step ahead.
+        </p>
+        <div class="d-flex flex-column flex-md-row gap-3">
+          <a href="#" class="btn btn-orange px-4 py-2 text-center" data-bs-toggle="modal" data-bs-target="#consultationModal">
+  Get a Free Consultation
+</a>
+  <a href="{% url "services" %}" class="btn btn-outline-light px-4 py-2 text-center">Explore Our Services</a>
+</div>
+      </div>
+      <!-- Image / Illustration -->
+  <div class="col-md-6 text-center d-none d-md-block">
+  <img src="{% static "imges/Cybersecurity Hero (2).png" %}" alt="Cybersecurity Hero" class="img-fluid hero-image">
+</div>
+    </div>
+  </div>
+</section>
+
+<section id="who-we-are" class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Text Content -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="fw-bold text-uppercase text-dark mb-3">Who We Are</h2>
+        <p class="text-muted">
+          Zecurix is a trusted cybersecurity and compliance firm helping organizations of all sizes protect their digital infrastructure. 
+          We specialize in offensive and defensive cybersecurity services, ISO certifications, security audits, and end-to-end cyber risk management.
+        </p>
+        <p class="text-muted">
+          Our team is composed of certified experts, ethical hackers, and security analysts who understand the evolving threat landscape and 
+          are committed to securing your organization with cutting-edge solutions.
+        </p>
+        <a href="{% url "services" %}" class="btn btn-orange mt-3 px-4 py-2">View Our Services</a>
+      </div>
+
+      <!-- Image or Illustration -->
+      <div class="col-lg-6 text-center d-none d-lg-block">
+        <img src="{% static "imges/About Zecurix.png" %}" alt="About Zecurix" class="img-fluid" style="max-height: 340px;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services" class="py-5" style="background-color: #0b0f2f;">
+  <div class="container">
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-6 col-md-4">
+        <a href="{% url 'service_detail' service.slug %}" class="text-decoration-none">
+          <div class="service-card text-white h-100 p-4 shadow-sm">
+            <div class="text-center mb-3">
+              {% if service.icon_name %}
+                <i data-lucide="{{ service.icon_name }}" class="icon-orange icon-size"></i>
+              {% else %}
+                <i data-lucide="shield" class="icon-orange icon-size"></i>
+              {% endif %}
+            </div>
+            <h5 class="fw-semibold text-center">{{ service.title }}</h5>
+            <p class="small text-light text-center">
+              {{ service.short_description|truncatechars:100 }}
+            </p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- 🚀 Zecurix HRM+ Section with Custom Styling -->
+<section class="py-5 bg-white" style="position: relative; z-index: 1;">
+  <div class="container">
+    <div class="row align-items-center justify-content-between">
+      
+      <!-- Left Content -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="fw-bold text-uppercase mb-3">The Future of Human Risk Management is Here</h2>
+        <h3 class="fw-semibold  mb-4">Introducing <span  class=""  style="color: #f36f21;">Zecurix HRM+</span></h3>
+        <p class="text-muted mb-4">
+          Zecurix's cutting-edge platform combines AI-powered defense, real-time risk scoring, and behavior analytics to empower your team. Trusted by security-driven businesses worldwide.
+        </p>
+        <ul class="list-unstyled text-muted">
+          <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: #f36f21;"></i> Real-Time Human Risk Scoring</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: #f36f21;"></i> Phishing Simulations & Threat Detection</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: #f36f21;"></i> Adaptive Awareness Training</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: #f36f21;"></i> AI Behavioral Analytics Dashboard</li>
+        </ul>
+        <a href="#" class="custom-hrm-btn mt-3" data-bs-toggle="modal" data-bs-target="#hrmLeadModal">
+  Explore HRM+ Suite
+</a>
+      </div>
+
+      <!-- Right Animated Cards -->
+      <div class="col-lg-5">
+        <div class="row g-3">
+
+          <!-- Card -->
+          <div class="col-6">
+            <a href="#" class="flip-card d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#comingSoonModal">
+              <div class="flip-inner">
+                <div class="flip-front p-3 rounded text-center shadow-sm">
+                  <i class="bi bi-shield-lock-fill fs-2 mb-2" style="color: #f36f21;"></i>
+                  <h6 class="fw-semibold">Phishing Defense</h6>
+                  <p class="small text-muted">Simulate attacks and train in real time.</p>
+                </div>
+                <div class="flip-back p-3 rounded text-white text-center" style="background-color: #0b0f2f;">
+                  <h6>Secure Every Inbox</h6>
+                  <p class="small">Auto-detect spoof and train with real threats.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Card -->
+          <div class="col-6">
+            <a href="#" class="flip-card d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#comingSoonModal">
+              <div class="flip-inner">
+                <div class="flip-front p-3 rounded text-center shadow-sm">
+                  <i class="bi bi-graph-up-arrow fs-2 mb-2" style="color: #f36f21;"></i>
+                  <h6 class="fw-semibold">Risk Analytics</h6>
+                  <p class="small text-muted">Live reporting and behavioral insights.</p>
+                </div>
+                <div class="flip-back p-3 rounded text-white text-center" style="background-color: #0b0f2f;">
+                  <h6>Human Risk Graph</h6>
+                  <p class="small">Track vulnerabilities over time.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Card -->
+          <div class="col-6">
+            <a href="#" class="flip-card d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#comingSoonModal">
+              <div class="flip-inner">
+                <div class="flip-front p-3 rounded text-center shadow-sm">
+                  <i class="bi bi-shield-lock fs-2 mb-2" style="color: #f36f21;"></i>
+                  <h6 class="fw-semibold">Human Risk AI</h6>
+                  <p class="small text-muted">Zecurix HRM+ uses intelligent profiling to protect your team.</p>
+                </div>
+                <div class="flip-back p-3 rounded text-white text-center" style="background-color: #0b0f2f;">
+                  <h6>Smart Adaptation</h6>
+                  <p class="small">AI tailors modules to user actions.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Card -->
+          <div class="col-6">
+            <a href="#" class="flip-card d-block text-decoration-none" data-bs-toggle="modal" data-bs-target="#comingSoonModal">
+              <div class="flip-inner">
+                <div class="flip-front p-3 rounded text-center shadow-sm">
+                  <i class="bi bi-eye-fill fs-2 mb-2" style="color: #f36f21;"></i>
+                  <h6 class="fw-semibold">Dark Web Watch</h6>
+                  <p class="small text-muted">Monitor leaked credentials & threats.</p>
+                </div>
+                <div class="flip-back p-3 rounded text-white text-center" style="background-color: #0b0f2f;">
+                  <h6>Live Breach Alerts</h6>
+                  <p class="small">Instant alerts for exposed data.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 🔐 Zecurix Consulting Services Section -->
+<section class="py-5" style="background-color: #0b0f2f;">
+  <div class="container">
+    <div class="row align-items-center justify-content-between">
+
+      <!-- Left Content -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="fw-bold  text-uppercase  text-white mb-3">Expert-Led Cybersecurity Consulting</h2>
+        <h4 class="text-light fw-normal mb-4">Tailored guidance to meet compliance, certification, and governance goals.</h4>
+        <ul class="list-unstyled text-light small">
+          <li class="mb-2"><i class="fi fi-check-circle me-2 text-white-50"></i> ISO 27001 & 22301 Readiness</li>
+          <li class="mb-2"><i class="fi fi-check-circle me-2 text-white-50"></i> Regulatory Compliance (PCI-DSS, HIPAA)</li>
+          <li class="mb-2"><i class="fi fi-check-circle me-2 text-white-50"></i> Risk Assessment & Governance</li>
+          <li class="mb-2"><i class="fi fi-check-circle me-2 text-white-50"></i> Cloud Security & Zero Trust</li>
+          <li class="mb-2"><i class="fi fi-check-circle me-2 text-white-50"></i> Virtual CISO (VCISO) Services</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline-light rounded-pill px-4 mt-3"data-bs-toggle="modal" data-bs-target="#contactModal">Book a Free Consultation</a>
+      </div>
+
+      <!-- Right Cards -->
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <!-- Card -->
+          <div class="col-6">
+            <div class="card bg-transparent border border-light h-100 text-light p-3 shadow-sm">
+              <i class="fi fi-briefcase fs-2 mb-2 text-light"></i>
+              <h6 class="fw-semibold">Compliance Consulting</h6>
+              <p class="small text-white-50">Prepare for audits and meet regulatory goals.</p>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="col-6">
+            <div class="card bg-transparent border border-light h-100 text-light p-3 shadow-sm">
+              <i class="fi fi-shield-check fs-2 mb-2 text-light"></i>
+              <h6 class="fw-semibold">Certification Support</h6>
+              <p class="small text-white-50">Get help with ISO, SOC 2, and more.</p>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="col-6">
+            <div class="card bg-transparent border border-light h-100 text-light p-3 shadow-sm">
+              <i class="fi fi-network-cloud fs-2 mb-2 text-light"></i>
+              <h6 class="fw-semibold">Cloud Security</h6>
+              <p class="small text-white-50">Secure your cloud infra from threats.</p>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="col-6">
+            <div class="card bg-transparent border border-light h-100 text-light p-3 shadow-sm">
+              <i class="fi fi-user-headset fs-2 mb-2 text-light"></i>
+              <h6 class="fw-semibold">Virtual CISO</h6>
+              <p class="small text-white-50">Get ongoing security guidance remotely.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-zecurix-section py-5 bg-white">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Left Image -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <img src="{% static "imges/why-zecurix.png" %}" alt="Why Choose Zecurix" class="img-fluid rounded shadow-sm w-100" style="max-height: 420px; object-fit: cover;">
+      </div>
+
+      <!-- Right Content -->
+      <div class="col-lg-6">
+        <h2 class="fw-bold mb-3 text-uppercase text-dark">Why Choose <span class="text-orange">Zecurix</span></h2>
+        <p class="mb-4 text-secondary">
+          Zecurix is more than a service — we're your cybersecurity growth partner. From compliance to continuous threat management, we ensure your organization stays secure, adaptive, and ahead of the curve.
+        </p>
+        <ul class="list-unstyled text-secondary">
+          <li class="mb-3"><i class="bi bi-shield-lock-fill text-orange me-2"></i> Enterprise-Grade Cybersecurity Frameworks</li>
+          <li class="mb-3"><i class="bi bi-people-fill text-orange me-2"></i> Risk-Based Human Behavior Monitoring</li>
+          <li class="mb-3"><i class="bi bi-mortarboard-fill text-orange me-2"></i> Tailored Cybersecurity Training</li>
+          <li class="mb-3"><i class="bi bi-activity text-orange me-2"></i> Real-Time Incident Response & Remediation</li>
+        </ul>
+        <a href="#" class="btn btn-orange mt-3 px-4 py-2 rounded-pill"data-bs-toggle="modal" data-bs-target="#contactModal">Speak to Our Experts</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Trusted Clients / Trust Badges Section -->
+<section class="py-5" style="background-color: #f2f4f8;">
+  <div class="container text-center">
+    <h2 class="fw-bold text-uppercase mb-2" style="color: #0b0f2f;">Trusted by 250+ Clients</h2>
+    <p class="text-secondary mb-5">Across Government, Finance, Healthcare, and IT Sectors</p>
+
+    <div class="row justify-content-center align-items-center g-4">
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <i class="fas fa-university fa-3x text-primary shadow-sm p-3 bg-white rounded-circle"></i>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <i class="fas fa-hospital fa-3x text-danger shadow-sm p-3 bg-white rounded-circle"></i>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <i class="fas fa-shield-alt fa-3x text-warning shadow-sm p-3 bg-white rounded-circle"></i>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <i class="fas fa-briefcase fa-3x text-success shadow-sm p-3 bg-white rounded-circle"></i>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <i class="fas fa-laptop-code fa-3x text-info shadow-sm p-3 bg-white rounded-circle"></i>
+      </div>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <i class="fas fa-globe fa-3x text-secondary shadow-sm p-3 bg-white rounded-circle"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 🛡️ Compliance Certifications Section -->
+ <section class="py-5" style="background-color: #fff6f0; z-index: 1;">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Left Content -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="fw-bold mb-3 text-uppercase" style="color: #0b0f2f;">Compliance Built Into Every Layer</h2>
+        <p class="mb-4" style="color: #6c757d;">
+          Zecurix helps your organization stay compliant with the world’s leading standards. From data protection to risk governance, we ensure your team meets regulatory benchmarks through every interaction.
+        </p>
+        <ul class="list-unstyled" style="color: #6c757d;">
+          <li class="mb-2"><i class="bi bi-shield-check me-2" style="color: #f36f21;"></i> ISO/IEC 27001 Certified Security Framework</li>
+          <li class="mb-2"><i class="bi bi-shield-check me-2" style="color: #f36f21;"></i> GDPR & SOC 2 Readiness</li>
+          <li class="mb-2"><i class="bi bi-shield-check me-2" style="color: #f36f21;"></i> NIST & CIS Cybersecurity Alignment</li>
+          <li class="mb-2"><i class="bi bi-shield-check me-2" style="color: #f36f21;"></i> Real-Time Audit Trails & Reporting</li>
+        </ul>
+        <a href="#" class="btn btn-outline-dark rounded-pill px-4 mt-3" data-bs-toggle="modal" data-bs-target="#contactModal">
+          Explore Our Compliance Approach
+        </a>
+      </div>
+
+      <!-- Right Image -->
+      <div class="col-lg-6 text-center">
+        <img src="{% static "imges/Compliance Certifications.png" %}" alt="Compliance Certifications" class="img-fluid rounded shadow-sm" style="max-height: 360px;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5 zecurix-stack-section" style="background-color: #0b0f2f;">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Left Image (Visual Architecture / Diagram) -->
+      <div class="col-lg-6 mb-4 mb-lg-0 text-center">
+        <img src="{% static "imges/Zecurix Security Stack.png" %}" alt="Zecurix Security Stack" class="img-fluid rounded shadow-sm">
+      </div>
+
+      <!-- Right Content -->
+      <div class="col-lg-6 text-white">
+        <h2 class="fw-bold text-uppercase mb-3">Zecurix Security Stack</h2>
+        <p class="mb-4 text-light">Our multi-layered cybersecurity model covers your organization from human error to sophisticated threats — ensuring end-to-end resilience.</p>
+        
+        <ul class="list-unstyled">
+          <li class="mb-3"><i class="bi bi-diagram-3-fill text-orange me-2"></i><strong>Human Risk Intelligence</strong> – Identify and reduce risky employee behavior.</li>
+          <li class="mb-3"><i class="bi bi-hdd-network text-orange me-2"></i><strong>Real-Time Threat Detection</strong> – Automated surveillance across endpoints.</li>
+          <li class="mb-3"><i class="bi bi-journal-check text-orange me-2"></i><strong>Compliance-Ready Frameworks</strong> – Aligned with ISO, GDPR, NIST, and SOC 2.</li>
+          <li class="mb-3"><i class="bi bi-person-video2 text-orange me-2"></i><strong>Incident Simulation & Response</strong> – Hands-on exercises and guidance.</li>
+        </ul>
+
+        <a href="#" class="btn btn-outline-light rounded-pill px-4 mt-3"data-bs-toggle="modal" data-bs-target="#contactModal">Learn More</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Industries We Serve Section -->
+<section class="industries-section py-5 bg-white border-top border-bottom">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-uppercase text-dark">Industries We Serve</h2>
+      <p class="text-muted">Zecurix empowers organizations across high-risk and regulated industries.</p>
+    </div>
+
+    <div class="row text-center g-4">
+      <div class="col-md-4">
+        <div class="industry-card p-4 border rounded shadow-sm h-100">
+          <i class="fas fa-landmark fa-3x text-primary mb-3"></i>
+          <h5 class="fw-semibold text-dark">Government & Defense</h5>
+          <p class="text-muted small">Secure sensitive systems with zero-trust infrastructure and policy-driven access.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="industry-card p-4 border rounded shadow-sm h-100">
+          <i class="fas fa-university fa-3x text-success mb-3"></i>
+          <h5 class="fw-semibold text-dark">Banking & Finance</h5>
+          <p class="text-muted small">Stay ahead of threats with compliance-ready cybersecurity for BFSI institutions.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="industry-card p-4 border rounded shadow-sm h-100">
+          <i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+          <h5 class="fw-semibold text-dark">Healthcare & Pharma</h5>
+          <p class="text-muted small">Protect patient data and meet HIPAA, ISO, and GDPR mandates with ease.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="industry-card p-4 border rounded shadow-sm h-100">
+          <i class="fas fa-graduation-cap fa-3x text-warning mb-3"></i>
+          <h5 class="fw-semibold text-dark">Education & Research</h5>
+          <p class="text-muted small">Enable safe access to digital tools for students, faculty, and research labs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="industry-card p-4 border rounded shadow-sm h-100">
+          <i class="fas fa-laptop-code fa-3x text-info mb-3"></i>
+          <h5 class="fw-semibold text-dark">IT & SaaS</h5>
+          <p class="text-muted small">Protect dev pipelines and SaaS platforms with code-to-cloud visibility.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="industry-card p-4 border rounded shadow-sm h-100">
+          <i class="fas fa-industry fa-3x text-secondary mb-3"></i>
+          <h5 class="fw-semibold text-dark">Manufacturing</h5>
+          <p class="text-muted small">Safeguard industrial OT/ICS systems and ensure operational continuity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Zecurix Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-uppercase text-dark">Why Zecurix?</h2>
+      <p class="text-muted">We don’t just offer solutions — we embed trust, compliance, and resilience into your entire cybersecurity posture.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-box p-4 text-center border rounded bg-white h-100 shadow-sm">
+          <i class="fas fa-user-shield fa-3x text-primary mb-3"></i>
+          <h6 class="fw-semibold text-dark">Expert-Driven Approach</h6>
+          <p class="text-muted small">Led by seasoned cybersecurity auditors, consultants, and GRC specialists.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-box p-4 text-center border rounded bg-white h-100 shadow-sm">
+          <i class="fas fa-balance-scale fa-3x text-success mb-3"></i>
+          <h6 class="fw-semibold text-dark">Compliance Ready</h6>
+          <p class="text-muted small">From ISO 27001 to GDPR, align with global standards out of the box.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-box p-4 text-center border rounded bg-white h-100 shadow-sm">
+          <i class="fas fa-chart-line fa-3x text-warning mb-3"></i>
+          <h6 class="fw-semibold text-dark">Real-Time Visibility</h6>
+          <p class="text-muted small">Monitor threats and gaps with dashboards, alerts, and audit trails.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-box p-4 text-center border rounded bg-white h-100 shadow-sm">
+          <i class="fas fa-headset fa-3x text-danger mb-3"></i>
+          <h6 class="fw-semibold text-dark">24/7 Support</h6>
+          <p class="text-muted small">Dedicated experts available round-the-clock for urgent responses.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ✅ Premium Testimonial Section for Zecurix (Training Interest Version) -->
+<section class="py-5" style="background-color: #ffffff;">
+  <div class="container">
+
+    <!-- Section Header -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-uppercase" style="font-family: 'Poppins', sans-serif; color: #0b0f2f; letter-spacing: 0.5px;">
+        Leaders Ready to Elevate Cybersecurity Skills
+      </h2>
+      <p style="color: #6c757d; font-family: 'Inter', sans-serif; font-size: 16px;">
+        These industry experts are committed to enhancing security awareness and adopting advanced cybersecurity training with Zecurix.
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="row g-5">
+
+      <!-- Testimonial 1 -->
+      <div class="col-md-6 d-flex">
+        <div class="me-4">
+          <i class="fas fa-user-tie fa-3x text-primary bg-light p-3 rounded-circle shadow-sm"></i>
+        </div>
+        <div>
+          <p class="mb-1" style="font-family: 'Inter', sans-serif; color: #0b0f2f; font-weight: 500;">
+            “We’re excited to partner with Zecurix for comprehensive cybersecurity training, ensuring our teams stay audit-ready.”
+          </p>
+          <span style="color: #6c757d; font-family: 'Inter', sans-serif; font-size: 14px;">Rahul Mehra, CISO at FinTrust Bank</span>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="col-md-6 d-flex">
+        <div class="me-4">
+          <i class="fas fa-user-shield fa-3x text-success bg-light p-3 rounded-circle shadow-sm"></i>
+        </div>
+        <div>
+          <p class="mb-1" style="font-family: 'Inter', sans-serif; color: #0b0f2f; font-weight: 500;">
+            “Zecurix’s tailored training modules will help our compliance team reduce risks and strengthen security posture.”
+          </p>
+          <span style="color: #6c757d; font-family: 'Inter', sans-serif; font-size: 14px;">Neha Sharma, Compliance Head at MediCarePlus</span>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="col-md-6 d-flex">
+        <div class="me-4">
+          <i class="fas fa-chalkboard-teacher fa-3x text-warning bg-light p-3 rounded-circle shadow-sm"></i>
+        </div>
+        <div>
+          <p class="mb-1" style="font-family: 'Inter', sans-serif; color: #0b0f2f; font-weight: 500;">
+            “Our IT team is eager to join Zecurix’s phishing awareness and incident response workshops.”
+          </p>
+          <span style="color: #6c757d; font-family: 'Inter', sans-serif; font-size: 14px;">Ankit Verma, CTO at GovSecure India</span>
+        </div>
+      </div>
+
+      <!-- Testimonial 4 -->
+      <div class="col-md-6 d-flex">
+        <div class="me-4">
+          <i class="fas fa-users fa-3x text-danger bg-light p-3 rounded-circle shadow-sm"></i>
+        </div>
+        <div>
+          <p class="mb-1" style="font-family: 'Inter', sans-serif; color: #0b0f2f; font-weight: 500;">
+            “We believe Zecurix’s training will empower our workforce to proactively identify and mitigate threats.”
+          </p>
+          <span style="color: #6c757d; font-family: 'Inter', sans-serif; font-size: 14px;">Divya Jain, Head of Risk at Verisafe Health</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Zecurix in Action: Real-Time Threat Detection -->
+<section class="py-5" style="background-color: #f3f5f9;">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Image -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <img src="{% static "imges/Real-Time Threat Detection.png" %}" alt="Real-Time Threat Detection" class="img-fluid rounded shadow-sm">
+      </div>
+
+      <!-- Right Text -->
+      <div class="col-lg-6">
+        <h2 class="fw-bold text-dark mb-3">Zecurix in Action: Real-Time Threat Detection</h2>
+        <p class="text-muted mb-4">
+          Experience Zecurix’s powerful real-time monitoring engine. Our platform continuously analyzes behavior, detects threats, and alerts your security team before risks turn into breaches.
+        </p>
+        <ul class="list-unstyled text-muted">
+          <li class="mb-2"><i class="bi bi-activity text-orange me-2"></i> Live Threat Intelligence Feed</li>
+          <li class="mb-2"><i class="bi bi-bar-chart-line text-orange me-2"></i> AI-Powered Behavior Analysis</li>
+          <li class="mb-2"><i class="bi bi-bell text-orange me-2"></i> 24/7 Incident Escalation & Response</li>
+        </ul>
+        <a href="#" class="btn btn-outline-dark rounded-pill px-4 mt-3" data-bs-toggle="modal" data-bs-target="#comingSoonModal">
+          Watch Zecurix in Action
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Security Training That Changes Behavior -->
+<section class="py-5" style="background-color: #ffffff;">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Text Left -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="fw-bold text-dark mb-3">Security Training That Changes Behavior</h2>
+        <p class="text-muted mb-4">
+          Our training isn’t generic — it’s adaptive, gamified, and built for measurable behavioral change. Zecurix enables employees to recognize, report, and respond to real-world threats with confidence.
+        </p>
+        <ul class="list-unstyled text-muted">
+          <li class="mb-2"><i class="bi bi-person-check text-orange me-2"></i> Role-Specific Cybersecurity Modules</li>
+          <li class="mb-2"><i class="bi bi-graph-up-arrow text-orange me-2"></i> Gamified & Adaptive Learning Paths</li>
+          <li class="mb-2"><i class="bi bi-award text-orange me-2"></i> Certification & Risk Scoring Per User</li>
+        </ul>
+        <a href="/individual/" class="btn btn-orange rounded-pill px-4 mt-3"data-bs-toggle="modal" data-bs-target="#contactModal">
+          View Training Programs
+        </a>
+      </div>
+
+      <!-- Image Right -->
+      <div class="col-lg-6 text-center">
+        <img src="{% static "imges/behavioral-training-zecurix.png" %}" alt="Cybersecurity Training" class="img-fluid rounded shadow-sm">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- What Makes Zecurix Smart & Scalable -->
+<section class="py-5" style="background-color: #f2f4f8;">
+  <div class="container text-center">
+    <h2 class="fw-bold text-dark mb-3">What Makes Zecurix Smart & Scalable</h2>
+    <p class="text-muted mb-5">Powerful tools designed for modern security teams — built to scale from 10 to 10,000 users without compromise.</p>
+
+    <div class="row g-4">
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white h-100 p-4 rounded shadow-sm border">
+          <i class="bi bi-gear-wide-connected fs-3 text-orange mb-3"></i>
+          <h5 class="fw-semibold text-dark">Automation Engine</h5>
+          <p class="text-muted">Automate onboarding, alerts, reminders, and risk actions across teams with our no-code logic engine.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white h-100 p-4 rounded shadow-sm border">
+          <i class="bi bi-bar-chart-line fs-3 text-orange mb-3"></i>
+          <h5 class="fw-semibold text-dark">Real-Time Risk Analytics</h5>
+          <p class="text-muted">Visualize security posture by department, user group, and role — in real-time with actionable insights.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-white h-100 p-4 rounded shadow-sm border">
+          <i class="bi bi-plug fs-3 text-orange mb-3"></i>
+          <h5 class="fw-semibold text-dark">Seamless Integrations</h5>
+          <p class="text-muted">Connect with Microsoft 365, Google Workspace, Okta, and more — Zecurix fits into your existing stack.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Testimonials Section -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-dark">What Our Clients Say</h2>
+      <p class="text-muted">Real feedback from security teams who trust Zecurix every day.</p>
+    </div>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+              <p class="fs-5 fst-italic text-muted">"Zecurix helped us reduce internal phishing threats by over 80% in 3 months. Their reporting tools are a game changer."</p>
+              <h5 class="fw-bold text-dark mb-0">Sanjay Mehta</h5>
+              <small class="text-muted">CISO, Nexware Technologies</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+              <p class="fs-5 fst-italic text-muted">"The training automation has saved us so many hours. Our compliance scores have never looked better."</p>
+              <h5 class="fw-bold text-dark mb-0">Aarti Joshi</h5>
+              <small class="text-muted">IT Security Lead, FinTrust</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+              <p class="fs-5 fst-italic text-muted">"We finally found a solution that our users don’t hate using. Zecurix delivers value from day one."</p>
+              <h5 class="fw-bold text-dark mb-0">Rohit Bansal</h5>
+              <small class="text-muted">VP InfoSec, LogicOne</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" style="filter: invert(1);"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" style="filter: invert(1);"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 🚀 Get Started CTA Section -->
+<section class="py-5" style="background-color: #0b0f2f;">
+  <div class="container text-center text-white">
+    <h2 class="fw-bold mb-3">Ready to Strengthen Your Cybersecurity Culture?</h2>
+    <p class="mb-4 text-light">
+      Join 250+ organizations already training smarter with Zecurix. Secure your team today.
+    </p>
+    <a href="/contact" class="btn btn-warning btn-lg px-5 rounded-pill text-dark fw-semibold shadow-sm"data-bs-toggle="modal" data-bs-target="#contactModal">
+      Book a Demo
+    </a>
+  </div>
+</section>
+<!-- 📬 Newsletter Signup / Stay Informed Section -->
+<section class="py-5 border-top" style="background-color: #f2f4f8;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3 text-dark">Stay Ahead of Cyber Threats</h2>
+    <p class="text-muted mb-4">
+      Get expert insights, threat alerts, and compliance tips directly in your inbox from the Zecurix team.
+    </p>
+    <form class="row justify-content-center gx-2">
+      <div class="col-md-6 col-sm-8">
+        <input type="email" class="form-control form-control-lg rounded-pill" placeholder="Enter your email" required>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-dark btn-lg rounded-pill px-4">
+          Subscribe
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+<!-- ❓ Frequently Asked Questions -->
+<section class="py-5 bg-white border-top">
+  <div class="container">
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 text-center">
+        <h2 class="fw-bold text-dark">Frequently Asked Questions</h2>
+        <p class="text-muted">
+          Have questions about Zecurix's training platform, compliance tools, or services? We’ve got answers.
+        </p>
+      </div>
+    </div>
+
+    <div class="accordion" id="faqAccordion">
+      <!-- FAQ 1 -->
+      <div class="accordion-item border-0 mb-3 shadow-sm">
+        <h2 class="accordion-header" id="faq1">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+            What makes Zecurix different from other cybersecurity training platforms?
+          </button>
+        </h2>
+        <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-muted">
+            Zecurix combines advanced training modules, real-time compliance tools, and employee monitoring to ensure end-to-end security awareness and risk mitigation.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="accordion-item border-0 mb-3 shadow-sm">
+        <h2 class="accordion-header" id="faq2">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+            Is Zecurix suitable for small businesses as well?
+          </button>
+        </h2>
+        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-muted">
+            Absolutely. Zecurix is scalable and flexible to serve startups, SMEs, and large enterprises across multiple industries.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="accordion-item border-0 mb-3 shadow-sm">
+        <h2 class="accordion-header" id="faq3">
+          <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+            Can I track employee training and test results?
+          </button>
+        </h2>
+        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-muted">
+            Yes, Zecurix includes real-time dashboards and audit trails for HR and compliance teams to monitor progress and completion rates.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content bg-dark text-white rounded-3 shadow">
+      <form method="POST" action="/consultation-request/">
+        {% csrf_token %}
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="consultationModalLabel">Free Consultation Request</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+          </div>
+          <div class="mb-3">
+            <input type="text" name="phone" class="form-control" placeholder="Contact Number" required>
+          </div>
+          <div class="mb-3">
+            <input type="text" name="company" class="form-control" placeholder="Your Company">
+          </div>
+          <div class="mb-3">
+            <textarea name="message" class="form-control" rows="3" placeholder="Your Message"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="submit" class="btn btn-orange w-100">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #f36f21; color: white;">
+        <h5 class="modal-title" id="contactModalLabel">Contact Zecurix</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="contactFormModal" novalidate>
+          <div class="mb-3">
+            <label for="modalName" class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="modalName" name="name" placeholder="Enter your full name" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalMobile" class="form-label fw-semibold">Mobile Number</label>
+            <input type="tel" class="form-control" id="modalMobile" name="mobile" placeholder="+91 12345 67890" pattern="[+0-9 ]{10,15}" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalEmail" class="form-label fw-semibold">Email address</label>
+            <input type="email" class="form-control" id="modalEmail" name="email" placeholder="name@example.com" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalSubject" class="form-label fw-semibold">Subject</label>
+            <input type="text" class="form-control" id="modalSubject" name="subject" placeholder="Subject of your message" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalMessage" class="form-label fw-semibold">Message</label>
+            <textarea class="form-control" id="modalMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" style="background-color: #f36f21; border: none;">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Explore HRM+ Suite Modal -->
+<div class="modal fade" id="hrmLeadModal" tabindex="-1" aria-labelledby="hrmLeadModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <form id="hrmLeadForm" class="p-4">
+        {% csrf_token %}
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="hrmLeadModalLabel">Explore HRM+ Suite</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+
+          <div class="mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+          </div>
+          <div class="mb-3">
+            <input type="text" name="phone" class="form-control" placeholder="Contact Number" required>
+          </div>
+          <div class="mb-3">
+            <input type="text" name="company" class="form-control" placeholder="Company (optional)">
+          </div>
+          <div class="mb-3">
+            <textarea name="message" rows="3" class="form-control" placeholder="Message (optional)"></textarea>
+          </div>
+          <div class="text-center" id="form-status" style="display: none;"></div>
+
+        </div>
+        <div class="modal-footer border-0">
+          <button type="submit" class="btn btn-orange w-100">Request Brochure</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+  lucide.createIcons();
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("hrmLeadForm");
+    const status = document.getElementById("form-status");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+
+      fetch("{% url 'hrm_lead_submit' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": form.querySelector("[name=csrfmiddlewaretoken]").value,
+        },
+        body: formData
+      })
+      .then(response => {
+        if (!response.ok) throw new Error("Submission failed.");
+        return response.json();
+      })
+      .then(data => {
+        if (data.success) {
+          form.reset();
+          status.innerHTML = "<div class='alert alert-success mt-3'>Thank you! You’ll receive the brochure shortly via email.</div>";
+          status.style.display = "block";
+        }
+      })
+      .catch(err => {
+        status.innerHTML = "<div class='alert alert-danger mt-3'>Something went wrong. Please try again later.</div>";
+        status.style.display = "block";
+      });
+    });
+  });
+</script>
+<script>
+  document.getElementById('contactFormModal').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const formData = new FormData(form);
+
+  fetch("{% url 'contact_modal_submit' %}", {
+    method: 'POST',
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest',
+      'X-CSRFToken': '{{ csrf_token }}'
+    },
+    body: formData,
+  })
+  .then(response => response.json())
+  .then(data => {
+    alert(data.message);
+    if (data.status === 'success') {
+      form.reset();
+      bootstrap.Modal.getInstance(document.getElementById('contactModal')).hide();
+    }
+  })
+  .catch(() => alert('Something went wrong'));
+});
+</script>
+<script>
+document.getElementById('contactFormModal').addEventListener('submit', function(e) {
+  e.preventDefault();  // form ka default GET submit roko
+
+  const form = e.target;
+  const formData = new FormData(form);
+
+  fetch("{% url 'contact_modal_submit' %}", {
+    method: 'POST',
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest',
+      'X-CSRFToken': '{{ csrf_token }}',  // agar csrf_exempt hataoge tab yeh chahiye
+    },
+    body: formData,
+  })
+  .then(response => response.json())
+  .then(data => {
+    alert(data.message);
+    if (data.status === 'success') {
+      form.reset();
+      bootstrap.Modal.getInstance(document.getElementById('contactModal')).hide();
+    }
+  })
+  .catch(() => alert('Something went wrong, please try again later.'));
+});
+</script>
+{% endblock %}

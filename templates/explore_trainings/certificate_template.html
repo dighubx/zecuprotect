@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: "Georgia", serif;
+            text-align: center;
+            padding: 50px;
+            border: 10px solid #002f50;
+        }
+        h1 {
+            font-size: 32px;
+            color: #002f50;
+        }
+        .content {
+            margin-top: 40px;
+        }
+        .name {
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .course-title {
+            font-size: 20px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 14px;
+            color: #555;
+        }
+        .seal {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Certificate of Completion</h1>
+    <div class="content">
+        <p>This is to certify that</p>
+        <div class="name">{{ user.get_full_name }}</div>
+        <p>has successfully completed the training</p>
+        <div class="course-title">“{{ training.title }}”</div>
+        <p>Date of Completion: {{ attempt.submitted_at|date:"F d, Y" }}</p>
+        <p>Certificate ID: ZX-{{ user.id }}-{{ training.id }}-{{ attempt.id }}</p>
+        <div class="seal">
+            <img src="{{ request.build_absolute_uri }}static/img/signature.png" height="60" alt="Signature" />
+            <p><strong>Zecurix Training Platform</strong></p>
+        </div>
+    </div>
+    <div class="footer">
+        © Zecurix LMS • www.zecurix.com
+    </div>
+</body>
+</html>

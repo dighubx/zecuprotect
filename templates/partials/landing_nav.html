@@ -1,0 +1,180 @@
+<!-- NAVBAR -->
+
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-3">
+  <div class="container">
+<a class="navbar-brand fw-bold text-gold d-flex align-items-center" href="/" style="height: 56px;">
+  <div style="height: 42px; width: auto;">
+    <img src="{% static 'imges/zecurix-logo.jpeg' %}" alt="Zecurix Logo"
+         style="height: 100%; width: auto; display: block;">
+  </div>
+</a>
+    <!-- Toggler for offcanvas -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Normal navbar links for desktop -->
+    <div class="collapse navbar-collapse d-none d-lg-block" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <!-- Who We Are Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Who We Are</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url "about" %}">About Zecurix</a></li>
+            <li><a class="dropdown-item" href="#">Mission & Vision</a></li>
+            <li><a class="dropdown-item" href="#">Leadership Team</a></li>
+            <li><a class="dropdown-item" href="#">Careers</a></li>
+          </ul>
+        </li>
+
+        <!-- Solutions Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Solutions</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">HRM+ Suite</a></li>
+            <li><a class="dropdown-item" href="#">Awareness Training</a></li>
+            <li><a class="dropdown-item" href="#">Risk Meter</a></li>
+            <li><a class="dropdown-item" href="#">Phishing Simulation</a></li>
+          </ul>
+        </li>
+
+        <!-- Services Dropdown -->
+         <li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">
+    Services
+  </a>
+  <ul class="dropdown-menu">
+    {% for service in services %}
+      <li>
+        <a class="dropdown-item" href="{% url 'service_detail' service.slug %}">
+          {{ service.title }}
+        </a>
+      </li>
+    {% empty %}
+      <li><span class="dropdown-item-text text-muted">No services available</span></li>
+    {% endfor %}
+  </ul>
+</li>
+
+
+        <!-- Tools Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Tools</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Risk Calculator</a></li>
+            <li><a class="dropdown-item" href="#">ROI Estimator</a></li>
+            <li><a class="dropdown-item" href="#">Phishing Simulator</a></li>
+          </ul>
+        </li>
+
+        <!-- Resources Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">Resources</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Blog</a></li>
+            <li><a class="dropdown-item" href="#">Case Studies</a></li>
+            <li><a class="dropdown-item" href="#">Webinars</a></li>
+            <li><a class="dropdown-item" href="#">Whitepapers</a></li>
+          </ul>
+        </li>
+        {% if user.is_authenticated %}
+    <li class="nav-item ms-3">
+      <span class="nav-link text-dark">Hello, {{ user.username }}</span>
+    </li>
+    <li class="nav-item ms-2">
+      <a href="{% url 'logout' %}" class="btn btn-outline-dark rounded-pill px-4">Logout</a>
+    </li>
+{% else %}
+    <li class="nav-item ms-3">
+      <a href="{% url 'login' %}" class="btn btn-outline-dark rounded-pill px-4">Login</a>
+    </li>
+    <li class="nav-item ms-2">
+      <a href="{% url 'enter_email' %}" class="btn btn-warning rounded-pill px-4">Try Demo</a>
+    </li>
+{% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- OFFCANVAS MENU (for mobile) -->
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="offcanvasNavbar">
+  <div class="offcanvas-header">
+    <a class="navbar-brand fw-bold text-gold d-flex align-items-center" href="/" style="height: 56px;">
+  <div style="height: 42px; width: auto;">
+    <img src="{% static 'imges/zecurix-logo.jpeg' %}" alt="Zecurix Logo"
+         style="height: 100%; width: auto; display: block;">
+  </div>
+</a> 
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Who We Are</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{% url 'about' %}">About Zecurix</a></li>
+          <li><a class="dropdown-item" href="#">Mission & Vision</a></li>
+          <li><a class="dropdown-item" href="#">Leadership Team</a></li>
+          <li><a class="dropdown-item" href="#">Careers</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Solutions</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">HRM+ Suite</a></li>
+          <li><a class="dropdown-item" href="#">Awareness Training</a></li>
+          <li><a class="dropdown-item" href="#">Risk Meter</a></li>
+          <li><a class="dropdown-item" href="#">Phishing Simulation</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Services</a>
+        <ul class="dropdown-menu">
+    {% for service in services %}
+      <li>
+        <a class="dropdown-item" href="{% url 'service_detail' service.slug %}">
+          {{ service.title }}
+        </a>
+      </li>
+    {% empty %}
+      <li><span class="dropdown-item-text text-muted">No services available</span></li>
+    {% endfor %}
+  </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Tools</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Risk Calculator</a></li>
+          <li><a class="dropdown-item" href="#">ROI Estimator</a></li>
+          <li><a class="dropdown-item" href="#">Phishing Simulator</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Resources</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Blog</a></li>
+          <li><a class="dropdown-item" href="#">Case Studies</a></li>
+          <li><a class="dropdown-item" href="#">Webinars</a></li>
+          <li><a class="dropdown-item" href="#">Whitepapers</a></li>
+        </ul>
+      </li>
+     {% if user.is_authenticated %}
+    <li class="nav-item mt-3">
+      <span class="nav-link">Hello, {{ user.username }}</span>
+      <a href="{% url 'logout' %}" class="btn btn-outline-dark w-100 rounded-pill">Logout</a>
+    </li>
+{% else %}
+    <li class="nav-item mt-3">
+      <a href="{% url 'login' %}" class="btn btn-outline-dark w-100 mb-2 rounded-pill">Login</a>
+      <a href="{% url 'enter_email' %}" class="btn btn-warning w-100 rounded-pill">Try Demo</a>
+    </li>
+{% endif %}
+    </ul>
+  </div>
+</div>

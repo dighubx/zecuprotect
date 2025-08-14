@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Our Services{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero-section {
+    background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.95)), url('/static/images/services-hero.jpg') no-repeat center center/cover;
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .hero-section h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #0b0f2f;
+  }
+
+  .hero-section p {
+    font-size: 1.2rem;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    padding: 30px;
+    background-color: #fff;
+    height: 100%;
+  }
+
+  .service-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transform: translateY(-5px);
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    color: #f36f21;
+    margin-bottom: 15px;
+  }
+
+  .service-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #0b0f2f;
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .service-btn {
+    font-weight: 500;
+    color: #f36f21;
+    text-decoration: none;
+  }
+
+  .service-btn:hover {
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <h1 class="mb-3">Our Cybersecurity Services</h1>
+    <p>Explore how Zecurix empowers organizations with cutting-edge cybersecurity, compliance, and training solutions trusted by leading companies worldwide.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card h-100">
+          {% if service.icon %}
+            <div class="service-icon"><i class="{{ service.icon }}"></i></div>
+          {% endif %}
+          <div class="service-title">{{ service.title }}</div>
+          <div class="service-desc">{{ service.short_description|truncatewords:25 }}</div>
+          <a href="{% url 'service_detail' service.slug %}" class="service-btn">View Details →</a>
+        </div>
+      </div>
+      {% empty %}
+        <p>No services available at the moment.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

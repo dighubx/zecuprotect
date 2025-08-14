@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}Final Test - {{ training.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+  }
+
+  .test-container {
+    max-width: 880px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 35px;
+    border-bottom: 2px solid #f3f4f6;
+    padding-bottom: 12px;
+  }
+
+  .question {
+    margin-bottom: 30px;
+    padding: 24px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+  }
+
+  .question h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #111827;
+  }
+
+  .option {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .option:hover {
+    border-color: #f36f21;
+    background-color: #fef2e7;
+  }
+
+  .option.selected {
+    background-color: #fff7f0;
+    border-color: #f36f21;
+    box-shadow: 0 0 0 2px #f36f2140;
+  }
+
+  label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1f2937;
+    display: block;
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    background: #f36f21;
+    color: white;
+    padding: 14px 36px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 32px;
+    display: block;
+    margin: 40px auto 0;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 6px 20px rgba(243, 111, 33, 0.25);
+  }
+
+  .submit-btn:hover {
+    background: #d85806;
+    transform: scale(1.03);
+    box-shadow: 0 8px 24px rgba(216, 88, 6, 0.35);
+  }
+
+  .msg {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #10b981;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .test-container {
+      padding: 20px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      font-size: 0.95rem;
+    }
+
+    .question h5 {
+      font-size: 0.95rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="test-container">
+  <h2>{{ test.title }} – Final Test</h2>
+
+  {% if message %}
+    <div class="msg">{{ message }}</div>
+  {% endif %}
+
+  <form method="post" id="testForm">
+    {% csrf_token %}
+    {% for question in questions %}
+      <div class="question">
+        <h5>Q{{ forloop.counter }}. {{ question.question_text }}</h5>
+
+        <div class="option">
+          <input type="radio" name="question_{{ question.id }}" value="A" id="q{{ question.id }}a" required>
+          <label for="q{{ question.id }}a">{{ question.option_a }}</label>
+        </div>
+
+        <div class="option">
+          <input type="radio" name="question_{{ question.id }}" value="B" id="q{{ question.id }}b">
+          <label for="q{{ question.id }}b">{{ question.option_b }}</label>
+        </div>
+
+        <div class="option">
+          <input type="radio" name="question_{{ question.id }}" value="C" id="q{{ question.id }}c">
+          <label for="q{{ question.id }}c">{{ question.option_c }}</label>
+        </div>
+
+        <div class="option">
+          <input type="radio" name="question_{{ question.id }}" value="D" id="q{{ question.id }}d">
+          <label for="q{{ question.id }}d">{{ question.option_d }}</label>
+        </div>
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="submit-btn">Submit Your Test</button>
+  </form>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const optionInputs = document.querySelectorAll(".option input[type='radio']");
+    optionInputs.forEach(input => {
+      input.addEventListener('change', () => {
+        const allOptions = input.closest('.question').querySelectorAll('.option');
+        allOptions.forEach(opt => opt.classList.remove('selected'));
+        input.parentElement.classList.add('selected');
+      });
+    });
+  });
+</script>
+{% endblock %}

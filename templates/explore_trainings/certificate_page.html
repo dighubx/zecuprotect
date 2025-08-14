@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificate of Completion</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: white;
+            color: #000;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .certificate-container {
+            border: 10px solid #002f50;
+            padding: 50px;
+            max-width: 900px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        h1.title {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: #002f50;
+        }
+
+        h2.name {
+            font-size: 28px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        h3.course-title {
+            font-size: 22px;
+            font-style: italic;
+            margin: 20px 0;
+        }
+
+        .details {
+            margin-top: 40px;
+            font-size: 18px;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            font-size: 16px;
+        }
+
+        .signature-box {
+            width: 45%;
+            border-top: 1px solid #000;
+            padding-top: 8px;
+        }
+
+        .cert-id {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="certificate-container">
+        <h1 class="title">Certificate of Completion</h1>
+        <p>This is to certify that</p>
+        <h2 class="name">{{ user_profile.full_name }}</h2>
+        <p>has successfully completed the training</p>
+        <h3 class="course-title">{{ training.title }}</h3>
+        <div class="details">
+            <p>Date of Completion: {{ completed_date|date:"F d, Y" }}</p>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature-box">Authorized Signature</div>
+            <div class="signature-box">Zecurix Learning</div>
+        </div>
+
+        <div class="cert-id">
+            Certificate ID: {{ certificate_id }}
+        </div>
+    </div>
+</body>
+</html>

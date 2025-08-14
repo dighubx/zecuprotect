@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block extra_css %}
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .sidebar {
+    background: #ffffff;
+    padding: 1rem;
+    border-right: 1px solid #e2e8f0;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .sidebar h5 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .list-group-item {
+    padding: 0.5rem 0.9rem;
+    margin: 0.25rem 0.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .list-group-item:hover {
+    background-color: #f36f21;
+    color: white;
+  }
+
+  .list-group-item.active {
+    background: linear-gradient(90deg, #f36f21, #d85806);
+    color: white;
+    font-weight: 600;
+  }
+
+  .mobile-select-wrapper {
+    background: #ffffff;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    margin-bottom: 1rem;
+  }
+
+  .mobile-select-wrapper p {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-select {
+    border-radius: 8px;
+    border: 1.5px solid #f36f21;
+    font-weight: 500;
+    color: #334155;
+    font-size: 0.88rem;
+  }
+
+  .video-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    padding: 1rem;
+    margin-bottom: 2rem;
+    color: #1e293b;
+  }
+
+  .video-card .card-header {
+    background: linear-gradient(90deg, #f36f21, #d85806);
+    color: white;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px 10px 0 0;
+    letter-spacing: 0.05em;
+  }
+
+  .card-body {
+    padding-top: 1rem;
+  }
+
+  .ratio {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    background: #000;
+  }
+
+  .final-test-btn {
+    display: inline-block;
+    background: #f36f21;
+    color: white;
+    font-weight: 600;
+    padding: 0.65rem 1.5rem;
+    border-radius: 24px;
+    margin-top: 1.25rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .final-test-btn:hover {
+    background: #d85806;
+  }
+
+  .next-module-btn {
+    display: inline-block;
+    background-color: transparent;
+    color: #1e293b;
+    font-weight: 500;
+    padding: 0.5rem 1.3rem;
+    border-radius: 24px;
+    border: 1.5px solid #1e293b;
+    text-decoration: none;
+    font-size: 0.88rem;
+    margin-top: 1.25rem;
+  }
+
+  .next-module-btn:hover {
+    background: linear-gradient(90deg, #f36f21, #d85806);
+    color: white;
+    border-color: transparent;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      display: none;
+    }
+
+    .video-card {
+      padding: 0.8rem;
+    }
+
+    .video-card .card-header {
+      font-size: 0.95rem;
+      padding: 0.7rem 1rem;
+    }
+
+    .final-test-btn,
+    .next-module-btn {
+      width: 100%;
+      text-align: center;
+      padding: 0.85rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block navbar %}
+  {% include 'partials/individual_dashboard_nav.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-5">
+  <div class="row gx-5">
+    <nav class="col-md-3 sidebar d-none d-md-block" aria-label="Module list">
+      <h5>Modules</h5>
+      <div class="list-group list-group-flush" role="list">
+        {% for module in modules %}
+          <a href="?module={{ module.id }}"
+             class="list-group-item {% if selected_module.id == module.id %}active{% endif %}">
+            {{ module.order }}. {{ module.title }}
+          </a>
+        {% endfor %}
+      </div>
+    </nav>
+
+    <main class="col-md-9 col-12">
+      <div class="mobile-select-wrapper d-md-none">
+        <p>Now Watching: <strong>Module {{ selected_module.order }} - {{ selected_module.title }}</strong></p>
+        <form method="get">
+          <select name="module" class="form-select" onchange="this.form.submit()">
+            {% for module in modules %}
+              <option value="{{ module.id }}" {% if selected_module.id == module.id %}selected{% endif %}>
+                {{ module.order }}. {{ module.title }}
+              </option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+
+      {% if selected_module %}
+        <section class="video-card card" aria-label="Selected module video">
+          <header class="card-header">
+            Module {{ selected_module.order }}: {{ selected_module.title }}
+          </header>
+          <div class="card-body">
+            <div class="ratio ratio-16x9">
+              {% if selected_module.video_file %}
+                <video controls preload="metadata" poster="{{ selected_module.thumbnail.url|default:'' }}">
+                  <source src="{{ selected_module.video_file.url }}" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              {% elif selected_module.video_url %}
+                {% if "youtube.com/watch?v=" in selected_module.video_url %}
+                  {% with selected_module.video_url|cut:"https://www.youtube.com/watch?v=" as video_id %}
+                    <iframe src="https://www.youtube.com/embed/{{ video_id }}" frameborder="0" allowfullscreen title="YouTube video player"></iframe>
+                  {% endwith %}
+                {% elif "youtu.be/" in selected_module.video_url %}
+                  {% with selected_module.video_url|cut:"https://youtu.be/" as video_id %}
+                    <iframe src="https://www.youtube.com/embed/{{ video_id }}" frameborder="0" allowfullscreen title="YouTube video player"></iframe>
+                  {% endwith %}
+                {% elif selected_module.video_url|slice:"-4:" == ".mp4" %}
+                  <video controls preload="metadata" poster="{{ selected_module.thumbnail.url|default:'' }}">
+                    <source src="{{ selected_module.video_url }}" type="video/mp4" />
+                  </video>
+                {% else %}
+                  <p>Video format not supported or invalid URL.</p>
+                {% endif %}
+              {% else %}
+                <p class="text-muted">No video found for this module.</p>
+              {% endif %}
+            </div>
+
+            {% if selected_module.id == modules.last.id %}
+              <div class="text-center">
+                <a href="{% url 'take_test' training.slug %}" class="final-test-btn" role="button">Take Final Test</a>
+              </div>
+            {% else %}
+              {% with next_module=modules|get_next_module:selected_module.id %}
+                {% if next_module %}
+                  <div class="text-end">
+                    <a href="?module={{ next_module.id }}" class="next-module-btn" role="button">
+                      Next: {{ next_module.order }}. {{ next_module.title }}
+                    </a>
+                  </div>
+                {% endif %}
+              {% endwith %}
+            {% endif %}
+          </div>
+        </section>
+      {% else %}
+        <p class="text-muted">No module selected.</p>
+      {% endif %}
+    </main>
+  </div>
+</div>
+{% endblock %}

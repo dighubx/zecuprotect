@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  .container.my-5 {
+    max-width: 720px;
+    margin: 2rem auto !important;
+    padding: 0 1rem;
+  }
+
+  .card {
+    background: white;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .card-body {
+    padding: 2rem;
+  }
+
+  h2.mb-4 {
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: #f36f21;
+    margin-bottom: 1.5rem !important;
+    text-align: center;
+  }
+
+  .alert {
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+  }
+
+  .alert-success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border-color: #34d399;
+  }
+
+  .alert-danger {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border-color: #f87171;
+  }
+
+  .list-group {
+    background: white;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+  }
+
+  .list-group-item {
+    border: none;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .list-group-item:last-child {
+    border-bottom: none;
+  }
+
+  .text-success {
+    color: #059669 !important;
+    font-weight: 600;
+  }
+
+  .text-danger {
+    color: #dc2626 !important;
+    font-weight: 600;
+  }
+
+  .btn {
+    border-radius: 9999px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    margin: 0.3rem 0;
+  }
+
+  .btn-primary {
+    background-color: #f36f21;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #d75c12;
+  }
+
+  .btn-secondary {
+    background-color: #cbd5e1;
+    color: #1e293b;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: #94a3b8;
+  }
+
+  .btn-success {
+    background-color: #10b981;
+    color: white;
+  }
+
+  .btn-success:hover {
+    background-color: #059669;
+  }
+
+  .d-flex.justify-content-between.align-items-center {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 576px) {
+    .list-group-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+    }
+
+    .d-flex.justify-content-between.align-items-center {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .modal-content {
+    background-color: white;
+    color: #1e293b;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+  }
+
+  .modal-header, .modal-footer {
+    border: none;
+  }
+
+  .modal-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #f36f21;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .form-control {
+    border-radius: 0.5rem;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #1e293b;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .form-control:focus {
+    border-color: #f36f21;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(243, 111, 33, 0.2);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="card">
+    <div class="card-body">
+      <h2 class="mb-4">{{ training.title }} - Test Result</h2>
+
+      {% if latest_attempt.passed %}
+      <div class="alert alert-success">
+        Congratulations! You passed the test with a score of <strong>{{ latest_attempt.score }}%</strong>.
+      </div>
+      {% else %}
+      <div class="alert alert-danger">
+        You did not pass. Your score was <strong>{{ latest_attempt.score }}%</strong>.
+      </div>
+      {% endif %}
+
+      <ul class="list-group mb-4">
+        <li class="list-group-item">
+          <span>Total Attempts:</span>
+          <span>{{ attempt_count }} / {{ max_attempts }}</span>
+        </li>
+        <li class="list-group-item">
+          <span>Score:</span>
+          <span>{{ latest_attempt.score }}%</span>
+        </li>
+        <li class="list-group-item">
+          <span>Status:</span>
+          <span class="{% if latest_attempt.passed %}text-success{% else %}text-danger{% endif %}">
+            {% if latest_attempt.passed %}Passed{% else %}Failed{% endif %}
+          </span>
+        </li>
+        <li class="list-group-item">
+          <span>Test Date:</span>
+          <span>{{ latest_attempt.submitted_at|date:"d M Y, h:i A" }}</span>
+        </li>
+      </ul>
+
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="{% url 'start_training' training.slug %}" class="btn btn-secondary">
+          Continue Training
+        </a>
+
+        {% if can_retry %}
+        <a href="{% url 'take_test' training.slug %}" class="btn btn-primary">
+          Retry Test
+        </a>
+        {% elif not latest_attempt.passed %}
+        <button class="btn btn-secondary" disabled>
+          Retry Limit Reached
+        </button>
+        {% endif %}
+
+        {% if latest_attempt.passed and cert_info_exists %}
+        <a href="{% url 'certificate_page' slug=training.slug %}" class="btn btn-primary">
+          View Certificate
+        </a>
+        <a href="{% url 'download_certificate' slug=training.slug %}" class="btn btn-success">
+          Download Certificate
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if latest_attempt.passed and not cert_info_exists %}
+<div class="modal fade" id="certificateInfoModal" tabindex="-1" aria-labelledby="certificateInfoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form method="post" action="{% url 'complete_certificate_info' slug=training.slug %}">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="certificateInfoModalLabel">Complete Certificate Information</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="full_name" class="form-label">Full Name</label>
+              <input type="text" name="full_name" id="full_name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="phone_number" class="form-label">Phone Number</label>
+              <input type="text" name="phone_number" id="phone_number" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="date_of_birth" class="form-label">Date of Birth</label>
+              <input type="date" name="date_of_birth" id="date_of_birth" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="organization" class="form-label">Organization</label>
+              <input type="text" name="organization" id="organization" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="job_title" class="form-label">Job Title</label>
+              <input type="text" name="job_title" id="job_title" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="address" class="form-label">Address</label>
+              <input type="text" name="address" id="address" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label for="city" class="form-label">City</label>
+              <input type="text" name="city" id="city" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label for="state" class="form-label">State</label>
+              <input type="text" name="state" id="state" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label for="postal_code" class="form-label">Postal Code</label>
+              <input type="text" name="postal_code" id="postal_code" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="country" class="form-label">Country</label>
+              <input type="text" name="country" id="country" class="form-control" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Submit Info</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.onload = function () {
+    const certModal = new bootstrap.Modal(document.getElementById('certificateInfoModal'));
+    certModal.show();
+  }
+</script>
+{% endif %}
+{% endblock %}

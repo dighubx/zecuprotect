@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Certificates — Zecurix{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Your CSS styles as before (unchanged) */
+  /* Fonts assumed loaded in base. Adapt sizes as needed. */
+  .cert-hero {
+    background: linear-gradient(135deg, rgba(243,111,33,0.12), rgba(2,27,58,0.03));
+    padding: 56px 0;
+    text-align: center;
+  }
+  .cert-hero .lead {
+    color: #334155;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .cert-grid {
+    padding: 48px 0 80px;
+    background: #f8f9fc;
+  }
+
+  .cert-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(2,27,58,0.06);
+    transition: transform .18s ease, box-shadow .18s ease;
+    border: 1px solid rgba(2,27,58,0.03);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .cert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 40px rgba(2,27,58,0.10);
+  }
+
+  .cert-accent {
+    height: 6px;
+    background: linear-gradient(90deg, #f36f21, #ff8c42);
+  }
+
+  .cert-body {
+    padding: 22px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cert-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0b0f2f;
+    margin-bottom: 8px;
+  }
+
+  .cert-meta {
+    color: #6b7280;
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+
+  .cert-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-download {
+    background: #f36f21;
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .btn-download:hover { background: #d95c12; }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(11,15,47,0.08);
+    color: #0b0f2f;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  /* Empty state */
+  .empty-state {
+    padding: 60px 0;
+    text-align: center;
+  }
+  .empty-illustration {
+    width: 220px;
+    max-width: 50%;
+    margin-bottom: 18px;
+    opacity: 0.95;
+  }
+
+  @media (max-width: 767px) {
+    .cert-body { padding: 16px; }
+    .cert-title { font-size: 1rem; }
+  }
+  .certificate-wrapper {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .certificate-border {
+    border: 15px solid #d4af37;
+    padding: 30px;
+    background-color: white;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  }
+  .certificate-content {
+    text-align: center;
+    font-family: 'Georgia', serif;
+  }
+  .certificate-logo {
+    max-height: 60px;
+    margin-bottom: 20px;
+  }
+  .certificate-title {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .certificate-subtitle {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  .certificate-name {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222;
+    margin: 15px 0;
+  }
+  .certificate-text {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  .certificate-course {
+    font-size: 22px;
+    color: #f36f21;
+    margin-bottom: 20px;
+  }
+  .certificate-date {
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  .certificate-signatures {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+  }
+  .signature img {
+    max-height: 50px;
+    display: block;
+    margin: auto;
+  }
+  .signature span {
+    display: block;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .certificate-id {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="cert-hero">
+  <div class="container">
+    <h1 style="font-family: 'Poppins', sans-serif; font-weight:700; color:#0b0f2f; margin-bottom:8px;">
+     Your Verified Cybersecurity Training Certifications & Achievements
+    </h1>
+    <p class="lead">
+      All your earned certificates appear here — download official PDFs, preview details, or share them with employers.
+      Certifications are issued once you pass a training test and complete required certificate information.
+    </p>
+    <div style="margin-top:18px;">
+      <a href="{% url 'explore_trainings' %}" class="btn btn-outline-dark me-2">Explore Trainings</a>
+      <a href="" class="btn btn-outline btn-outline">My Trainings</a>
+    </div>
+  </div>
+</section>
+
+<!-- Certificates Grid -->
+<section class="cert-grid">
+  <div class="container">
+    {% if completed_trainings %}
+      <div class="row g-4">
+        {% for cert in completed_trainings %}
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="cert-card" role="article" aria-labelledby="cert-{{ forloop.counter }}">
+              <div class="cert-accent" aria-hidden="true"></div>
+
+              <div class="cert-body">
+                <h3 id="cert-{{ forloop.counter }}" class="cert-title">{{ cert.training.title }}</h3>
+
+                <div class="cert-meta">
+                  Completed on {{ cert.completed_date|date:"F j, Y" }} • Certificate ID:
+                  <span style="font-family: monospace; color:#475569;">{{ cert.certificate_id }}</span>
+                </div>
+
+                <p style="color:#475569; margin-bottom:16px; flex: 1 0 auto;">
+                  {% if cert.training.short_description %}
+                    {{ cert.training.short_description }}
+                  {% else %}
+                    Official certificate for completing <strong>{{ cert.training.title }}</strong>. Validate your achievement anytime.
+                  {% endif %}
+                </p>
+
+                <div class="cert-actions">
+                  <a href="{% url 'download_certificate' cert.training.slug %}" class="btn-download" aria-label="Download certificate for {{ cert.training.title }}">
+                    Download
+                  </a>
+
+                  <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#certificateModal-{{ forloop.counter }}">
+                    View Certificate
+                  </button>
+
+                  <a href="#" class="btn-outline" title="Share certificate">Share</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Certificate Preview Modal -->
+          <div class="modal fade" id="certificateModal-{{ forloop.counter }}" tabindex="-1" aria-labelledby="certificateModalLabel-{{ forloop.counter }}" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+              <div class="modal-content" style="border-radius: 10px;">
+                <div class="modal-header" style="background-color: #f36f21; color: white;">
+                  <h5 class="modal-title" id="certificateModalLabel-{{ forloop.counter }}">Certificate Preview</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="background-color: #f8f9fc;">
+                  <div class="certificate-wrapper">
+                    <div class="certificate-border">
+                      <div class="certificate-content">
+
+                        <img src="{% static 'images/zecurix_logo.png' %}" alt="Zecurix Logo" class="certificate-logo">
+
+                        <h1 class="certificate-title">Certificate of Completion</h1>
+                        <p class="certificate-subtitle">This is to certify that</p>
+
+                        <h2 class="certificate-name">{{ user_profile.full_name }}</h2>
+
+                        <p class="certificate-text">has successfully completed the training</p>
+                        <h3 class="certificate-course">{{ cert.training.title }}</h3>
+
+                        <p class="certificate-date">Date of Completion: {{ cert.completed_date|date:"F j, Y" }}</p>
+
+                        <div class="certificate-signatures">
+                          <div class="signature">
+                            <img src="{% static 'images/signature.png' %}" alt="Signature">
+                            <span>Authorized Signatory</span>
+                          </div>
+                          <div class="signature">
+                            <img src="{% static 'images/stamp.png' %}" alt="Official Seal">
+                            <span>Zecurix Learning</span>
+                          </div>
+                        </div>
+
+                        <div class="certificate-id">
+                          Certificate ID: {{ cert.certificate_id }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  <a href="{% url 'download_certificate' cert.training.slug %}" class="btn btn-primary">Download PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination (if needed) -->
+      <div class="mt-4 d-flex justify-content-center">
+        {% if page_obj %}
+          <nav aria-label="Certificates pagination">
+            <ul class="pagination">
+              {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+              {% endif %}
+              <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+              {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      </div>
+    {% else %}
+      <!-- Empty state -->
+      <div class="empty-state">
+        <img src="{% static 'images/empty-certificates-illustration.png' %}" alt="No certificates" class="empty-illustration">
+        <h3 style="color:#0b0f2f; margin-bottom:8px;">You haven't earned any certificates yet</h3>
+        <p style="color:#6b7280; max-width:720px; margin:0 auto 18px;">Complete some trainings to receive certificates you can download and share.</p>
+        <a href="{% url 'explore_trainings' %}" class="btn btn-lg" style="background:#f36f21; color:#fff; border-radius:10px; padding:10px 26px;">Explore Trainings</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

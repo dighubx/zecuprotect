@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block navbar %}
+  {% include 'partials/individual_nav.html' %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;600&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f7f9fb;
+    color: #1a1a1a;
+  }
+
+  h2, h4, h5 {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .dashboard-hero {
+    background-color: #002f50;
+    color: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #002f50;
+  }
+
+  .card-custom {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+  }
+
+  .card-custom:hover {
+    transform: translateY(-3px);
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #002f50;
+  }
+
+  .card-value {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  .rounded-img-top {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    object-fit: cover;
+    height: 180px;
+  }
+
+  .btn-primary {
+    background-color: #f36f21;
+    border-color: #f36f21;
+  }
+
+  .btn-primary:hover {
+    background-color: #d85e1b;
+    border-color: #d85e1b;
+  }
+
+  .bg-light-gray {
+    background-color: #f5f6fa;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- Hero Section -->
+  <div class="dashboard-hero">
+    <h2>Welcome, {{ user.first_name|default:user.username }}</h2>
+    <p class="mb-0">Here’s a summary of your learning progress and recent activity.</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card card-custom text-center p-3">
+        <h5 class="card-title">Trainings Enrolled</h5>
+        <p class="card-value text-primary">{{ enrolled_trainings|length }}</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card card-custom text-center p-3">
+        <h5 class="card-title">Completed Trainings</h5>
+        <p class="card-value text-success">{{ completed_trainings|length }}</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card card-custom text-center p-3">
+        <h5 class="card-title">Certificates</h5>
+        <p class="card-value text-info">{{ certificates|length }}</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card card-custom text-center p-3">
+        <h5 class="card-title">Tests Attempted</h5>
+        <p class="card-value text-warning">{{ test_attempts|length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trainings Section -->
+  <div class="mb-5">
+    <h4 class="section-title">My Trainings</h4>
+    <div class="row">
+      {% for enrollment in enrolled_trainings|slice:":3" %}
+        {% with training=enrollment.training %}
+        <div class="col-md-4 mb-4">
+          <div class="card card-custom h-100">
+            <img src="{{ training.thumbnail.url }}" class="card-img-top rounded-img-top" alt="{{ training.title }}">
+            <div class="card-body d-flex flex-column bg-light-gray">
+              <h5 class="card-title mb-2">{{ training.title }}</h5>
+              <p class="mb-1">
+                <span class="badge bg-primary">{{ training.get_level_display }}</span>
+                <span class="badge bg-secondary">{{ training.get_language_display }}</span>
+              </p>
+              <p class="mb-3"><strong>Duration:</strong> {{ training.duration }}</p>
+              <div class="mt-auto">
+                <a href="{% url 'start_training' slug=training.slug %}" class="btn btn-primary w-100">Continue Training</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endwith %}
+      {% empty %}
+        <div class="alert alert-info text-center p-4 rounded-4">
+          <h5>No Trainings Enrolled</h5>
+          <p>Explore and start your first training today.</p>
+          <a href="{% url 'training_list' %}" class="btn btn-outline-primary">Browse Trainings</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Certificates -->
+  <div class="mb-5">
+    <h4 class="section-title">My Certificates</h4>
+    {% if completed_trainings %}
+    <ul class="list-group rounded-4 shadow-sm">
+      {% for attempt in completed_trainings %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          {{ attempt.training_test.training.title }}<br>
+          <small class="text-muted">Completed on {{ attempt.submitted_at|date:"M d, Y" }}</small>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="text-muted">No certificates yet. Complete trainings to earn them.</p>
+    {% endif %}
+  </div>
+
+  <!-- Notices -->
+  <div class="mb-5">
+    <h4 class="section-title">Announcements & Notices</h4>
+    {% if notices %}
+    <ul class="list-group rounded-4 shadow-sm">
+      {% for notice in notices %}
+      <li class="list-group-item">
+        <strong>{{ notice.title }}</strong><br>
+        <small class="text-muted">{{ notice.date|date:"M d, Y" }}</small>
+        <p>{{ notice.message|truncatewords:20 }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="text-muted">No announcements currently.</p>
+    {% endif %}
+  </div>
+
+  <!-- Profile Section -->
+  <div class="mb-5">
+    <h4 class="section-title">My Profile</h4>
+    <div class="card card-custom">
+      <div class="card-body">
+        {% if certificate_info %}
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Full Name:</strong> {{ certificate_info.full_name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong> {{ certificate_info.phone_number }}</p>
+            <p><strong>Date of Birth:</strong> {{ certificate_info.date_of_birth }}</p>
+            <p><strong>Organization:</strong> {{ certificate_info.organization }}</p>
+            <p><strong>Job Title:</strong> {{ certificate_info.job_title }}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Address:</strong> {{ certificate_info.address }}</p>
+            <p><strong>City:</strong> {{ certificate_info.city }}</p>
+            <p><strong>State:</strong> {{ certificate_info.state }}</p>
+            <p><strong>Country:</strong> {{ certificate_info.country }}</p>
+            <p><strong>Postal Code:</strong> {{ certificate_info.postal_code }}</p>
+          </div>
+        </div>
+        {% else %}
+        <p class="text-muted">Profile information not yet available.</p>
+        {% endif %}
+        <div class="text-end mt-3">
+          <a href="#" class="btn btn-outline-primary">Edit Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

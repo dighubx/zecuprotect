@@ -1,0 +1,499 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Individual Dashboard{% endblock %}
+{% block extra_css %}
+<!-- Hover Effect -->
+<style>
+  a:hover > div {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+    .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.1);
+  }
+  .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15) !important;
+} 
+  .col-md-6.col-lg-4 div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+</style>
+
+{% endblock %}
+
+{% block content %}
+<section style="background: linear-gradient(135deg, #f8f9fc, #ffffff); padding: 80px 0;">  
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Left Content -->
+      <div class="col-lg-6">
+        <h1 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 3rem; color: #1a1a1a; line-height: 1.2;">
+          Strengthen Your Cybersecurity <span style="color: #f36f21;">Awareness</span>
+        </h1>
+        <p style="font-size: 1.1rem; color: #555; margin-top: 20px;">
+          Zecurix empowers organizations with world-class training, assessments, and compliance solutions — helping you build a human firewall against modern threats.
+        </p>
+        <div style="margin-top: 30px;">
+          <a href="{% url "explore_trainings" %}" class="btn" style="background-color: #f36f21; color: white; padding: 12px 28px; font-weight: 600; border-radius: 8px; text-decoration: none;">
+            Explore Trainings
+          </a>
+          <a href="#" class="btn" style="border: 2px solid #f36f21; color: #f36f21; padding: 12px 28px; font-weight: 600; border-radius: 8px; margin-left: 15px; text-decoration: none;">
+            Learn More
+          </a>
+        </div>
+      </div>
+      <!-- Right Image -->
+      <div class="col-lg-6 text-center">
+        <img src="{% static "imges/individual-hero.png" %}" alt="Cybersecurity Training" style="max-width: 100%; height: auto;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background-color: #f8f9fc; padding: 80px 0;">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Content -->
+      <div class="col-md-6">
+        <h2 style="font-weight: 700; font-size: 2.2rem;">Zecurix for Individuals</h2>
+        <p style="font-size: 1.1rem; color: #555;">
+          Empower yourself with cutting-edge cybersecurity skills through our interactive learning platform.
+        </p>
+        <ul style="list-style: none; padding: 0; margin-top: 20px;">
+          <li style="margin-bottom: 12px;"><strong>✔ Personalized Cybersecurity Training</strong></li>
+          <li style="margin-bottom: 12px;"><strong>✔ Real-Time Threat Simulations</strong></li>
+          <li style="margin-bottom: 12px;"><strong>✔ Industry-Recognized Certifications</strong></li>
+        </ul>
+        <a href="#" class="btn" style="background-color: #f36f21; color: white; padding: 12px 24px; font-weight: 600; border-radius: 8px;">Start Learning</a>
+      </div>
+      
+      <!-- Right MCQ Widget -->
+      <div class="col-md-6">
+        <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+          <h5 style="font-weight: 600;">Quick Cybersecurity Quiz</h5>
+          <p style="margin-top: 15px;">What is the safest way to verify a suspicious email?</p>
+          <form id="quizForm">
+            <div><input type="radio" name="q1" value="a"> Click the link to check</div>
+            <div><input type="radio" name="q1" value="b"> Forward to a colleague</div>
+            <div><input type="radio" name="q1" value="c"> Verify with IT before clicking</div>
+            <div style="margin-top: 15px;">
+              <button type="button" onclick="checkAnswer()" style="background-color: #f36f21; color: white; padding: 8px 16px; border: none; border-radius: 6px;">Submit</button>
+            </div>
+          </form>
+          <p id="result" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+
+
+<section style="background: linear-gradient(180deg, #fff9f5 0%, #f8f9fc 100%); padding: 80px 0;">
+  <div class="container">
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 style="font-weight: 700; color: #1a1a1a; font-size: 2.2rem;">
+        How Zecurix Empowers <span style="color: #f36f21;">Individuals</span>
+      </h2>
+      <p style="max-width: 650px; margin: auto; color: #555;">
+        Our tailored cybersecurity training ensures that every individual gains the skills, awareness, 
+        and confidence to identify and neutralize threats in the digital world.
+      </p>
+    </div>
+
+    <!-- 3 Columns -->
+    <div class="row g-4">
+      <!-- Column 1 -->
+      <div class="col-md-4">
+        <div class="p-4 h-100" style="background: white; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); transition: transform 0.3s;">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Awareness" style="height: 60px; margin-bottom: 20px;">
+          <h5 style="font-weight: 600; color: #1a1a1a;">Cybersecurity Awareness</h5>
+          <p style="color: #555;">Learn to detect phishing attempts, suspicious links, and social engineering attacks before they harm you.</p>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="col-md-4">
+        <div class="p-4 h-100" style="background: white; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); transition: transform 0.3s;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828940.png" alt="MCQ" style="height: 60px; margin-bottom: 20px;">
+          <h5 style="font-weight: 600; color: #1a1a1a;">MCQ-Based Learning</h5>
+          <p style="color: #555;">Interactive quizzes and real-world scenario questions help you retain and apply knowledge effectively.</p>
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="col-md-4">
+        <div class="p-4 h-100" style="background: white; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); transition: transform 0.3s;">
+          <img src="https://cdn-icons-png.flaticon.com/512/3004/3004767.png" alt="Certification" style="height: 60px; margin-bottom: 20px;">
+          <h5 style="font-weight: 600; color: #1a1a1a;">Verified Certification</h5>
+          <p style="color: #555;">Earn globally recognized certificates to showcase your cybersecurity skills and boost your career.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Individuals Section -->
+<section style="background-color: #ffffffff; padding: 80px 0;">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Content -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 style="color: #0b0f2f; font-weight: 700; font-size: 2.5rem; margin-bottom: 20px;">
+          Cybersecurity Training for <span style="color: #f36f21;">Individuals</span>
+        </h2>
+        <p style="color: #555; font-size: 1.1rem; line-height: 1.6;">
+          Empower yourself with world-class cybersecurity training designed for individuals.
+          Learn to identify threats, protect your personal data, and become security-aware in the digital world.
+        </p>
+        <!-- Explore Individual Programs Button -->
+<a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#programsModal"
+   style="background-color: #f36f21; color: white; padding: 12px 28px; font-weight: 600; border-radius: 6px; text-decoration: none; transition: background 0.3s;">
+    Explore Individual Programs
+</a>
+      </div>
+      <!-- Right Clickable Card -->
+<div class="col-lg-6">
+  <a href="/individuals" style="text-decoration: none;">
+    <div style="background: white; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); padding: 30px; height: auto; transition: transform 0.3s, box-shadow 0.3s; max-width: 400px; margin: 0 auto;">
+      <img src="{% static 'imges/Individuals Training.png' %}" alt="Individuals Training" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
+      <h4 style="color: #0b0f2f; font-weight: 700;">Learn Anytime, Anywhere</h4>
+      <p style="color: #555; font-size: 1rem; margin-bottom: 0;">
+        Access interactive training modules on your schedule and boost your cyber safety knowledge.
+      </p>
+    </div>
+  </a>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background-color: #b4f09dff; padding: 80px 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 style="font-weight: 700; color: #0b0f2f; font-size: 2.5rem;">Our Core Services</h2>
+      <p style="max-width: 700px; margin: 0 auto; color: #555; font-size: 1.1rem;">
+        Zecurix provides premium cybersecurity solutions trusted by businesses worldwide.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-3">
+        <a href="{% url 'service_detail' service.slug %}" style="text-decoration: none;">
+          <div class="card h-100 shadow-sm border-0" style="transition: all 0.3s ease; border-radius: 12px;">
+            <div class="card-body text-center">
+              <h5 class="card-title" style="color: #f36f21; font-weight: 600;">{{ service.title }}</h5>
+              <p class="card-text" style="color: #555; font-size: 0.95rem;">
+                 {{ service.short_description|truncatechars:100 }}
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Industries We Serve Section -->
+<section style="background-color: #f8f9fc; padding: 80px 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 style="color: #222; font-weight: 700;">Industries We Serve</h2>
+      <p style="max-width: 650px; margin: auto; color: #555;">
+        Zecurix provides tailored cybersecurity solutions for organizations across various industries.
+      </p>
+    </div>
+    <div class="row g-4">
+      <!-- Industry Card -->
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="font-size: 50px; color: #f36f21;">
+            <i class="fas fa-hospital"></i>
+          </div>
+          <h5 class="mt-3">Healthcare</h5>
+          <p style="color: #555;">Protecting sensitive patient data and ensuring compliance with healthcare regulations.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="font-size: 50px; color: #f36f21;">
+            <i class="fas fa-university"></i>
+          </div>
+          <h5 class="mt-3">Finance</h5>
+          <p style="color: #555;">Advanced threat detection and data protection for banking and financial institutions.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="font-size: 50px; color: #f36f21;">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h5 class="mt-3">Education</h5>
+          <p style="color: #555;">Safeguarding student records and academic systems from cyber threats.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="font-size: 50px; color: #f36f21;">
+            <i class="fas fa-industry"></i>
+          </div>
+          <h5 class="mt-3">Manufacturing</h5>
+          <p style="color: #555;">Securing industrial control systems and preventing downtime from cyberattacks.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="font-size: 50px; color: #f36f21;">
+            <i class="fas fa-gavel"></i>
+          </div>
+          <h5 class="mt-3">Legal</h5>
+          <p style="color: #555;">Protecting confidential client information and ensuring regulatory compliance.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+          <div style="font-size: 50px; color: #f36f21;">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h5 class="mt-3">Government</h5>
+          <p style="color: #555;">Securing national infrastructure and safeguarding public sector data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Our Cybersecurity Solutions Section -->
+<section style="background-color: #84ee9fff; padding: 80px 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 style="font-weight: 700; color: #0b0f2f;">Our Cybersecurity Solutions</h2>
+      <p style="color: #555; max-width: 700px; margin: auto;">
+        Zecurix provides cutting-edge solutions to protect your business from evolving cyber threats, 
+        ensuring compliance, security, and resilience.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Service Card 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px;">
+          <div class="card-body text-center p-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Risk Assessment" width="60" class="mb-3">
+            <h5 style="color: #f36f21; font-weight: 600;">Risk Assessment</h5>
+            <p style="color: #555;">Comprehensive evaluation of your organization's cybersecurity risks and vulnerabilities.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Card 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px;">
+          <div class="card-body text-center p-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3208/3208676.png" alt="Penetration Testing" width="60" class="mb-3">
+            <h5 style="color: #f36f21; font-weight: 600;">Penetration Testing</h5>
+            <p style="color: #555;">Simulated cyberattacks to identify weaknesses before hackers can exploit them.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Card 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px;">
+          <div class="card-body text-center p-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Compliance Audits" width="60" class="mb-3">
+            <h5 style="color: #f36f21; font-weight: 600;">Compliance Audits</h5>
+            <p style="color: #555;">Ensure your organization meets ISO, GDPR, and other regulatory requirements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Benefits Section -->
+<section style="background-color: #f8f9fc; padding: 80px 0;">
+  <div class="container">
+    <!-- Section Heading -->
+    <div class="text-center mb-5">
+      <h2 style="font-weight: 700; color: #333;">Benefits of Choosing Our Services</h2>
+      <p style="max-width: 700px; margin: 0 auto; color: #555; font-size: 1.05rem;">
+        With Zecurix, you get more than just cybersecurity services — you get a trusted partner who helps you strengthen defenses, achieve compliance, and protect your business reputation.
+      </p>
+    </div>
+
+    <!-- Benefit Cards -->
+    <div class="row g-4">
+      <!-- Benefit 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="p-4 h-100" style="background-color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.3s;">
+          <div style="color: #f36f21; font-size: 2rem; margin-bottom: 15px;">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h5 style="font-weight: 600; margin-bottom: 10px; color: #222;">Enhanced Security Posture</h5>
+          <p style="color: #555; font-size: 0.95rem;">
+            Our solutions are designed to identify vulnerabilities, patch risks, and create a resilient defense system for your organization.
+          </p>
+        </div>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="p-4 h-100" style="background-color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.3s;">
+          <div style="color: #f36f21; font-size: 2rem; margin-bottom: 15px;">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <h5 style="font-weight: 600; margin-bottom: 10px; color: #222;">Compliance Made Easy</h5>
+          <p style="color: #555; font-size: 0.95rem;">
+            We help you meet industry regulations like ISO, GDPR, and HIPAA with streamlined compliance and certification services.
+          </p>
+        </div>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="p-4 h-100" style="background-color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.3s;">
+          <div style="color: #f36f21; font-size: 2rem; margin-bottom: 15px;">
+            <i class="fas fa-users"></i>
+          </div>
+          <h5 style="font-weight: 600; margin-bottom: 10px; color: #222;">Expert Advisory</h5>
+          <p style="color: #555; font-size: 0.95rem;">
+            Work with our seasoned cybersecurity professionals who provide tailored strategies to protect your business assets.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action Section -->
+<section style="background: linear-gradient(90deg, #f36f21, #ff8c42); color: white; padding: 80px 0;">
+  <div class="container text-center">
+    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px;">
+      Ready to Secure Your Organization?
+    </h2>
+    <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px;">
+      Partner with Zecurix to empower your team with next-generation cybersecurity training and auditing services.
+    </p>
+    <a href="#" class="btn btn-light btn-lg" 
+       style="font-weight: 600; padding: 14px 40px; border-radius: 50px;"data-bs-toggle="modal" data-bs-target="#contactModal">
+      Get Started Today
+    </a>
+  </div>
+</section>
+
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #f36f21; color: white;">
+        <h5 class="modal-title" id="contactModalLabel">Contact Zecurix</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="contactFormModal" novalidate>
+          <div class="mb-3">
+            <label for="modalName" class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="modalName" name="name" placeholder="Enter your full name" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalMobile" class="form-label fw-semibold">Mobile Number</label>
+            <input type="tel" class="form-control" id="modalMobile" name="mobile" placeholder="+91 12345 67890" pattern="[+0-9 ]{10,15}" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalEmail" class="form-label fw-semibold">Email address</label>
+            <input type="email" class="form-control" id="modalEmail" name="email" placeholder="name@example.com" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalSubject" class="form-label fw-semibold">Subject</label>
+            <input type="text" class="form-control" id="modalSubject" name="subject" placeholder="Subject of your message" required />
+          </div>
+          <div class="mb-3">
+            <label for="modalMessage" class="form-label fw-semibold">Message</label>
+            <textarea class="form-control" id="modalMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" style="background-color: #f36f21; border: none;">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Programs Modal -->
+<div class="modal fade" id="programsModal" tabindex="-1" aria-labelledby="programsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 10px;">
+      <!-- Header -->
+      <div class="modal-header" style="background-color: #f36f21; color: white; border-top-left-radius: 10px; border-top-right-radius: 10px;">
+        <h5 class="modal-title" id="programsModalLabel">Individual Programs</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body" style="font-size: 16px; line-height: 1.6;">
+        <p>Currently Available:</p>
+        <ul>
+          <li><strong>Cybersecurity Awareness Trainings</strong></li>
+        </ul>
+        <hr>
+        <p>Coming Soon:</p>
+        <ul>
+          <li>Quizzes & Assessments</li>
+          <li>Certification Programs</li>
+          <li>Live Webinars</li>
+        </ul>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <a href="{% url "explore_trainings" %}" class="btn" style="background-color: #f36f21; color: white; font-weight: 600;">View Trainings</a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkAnswer() {
+  let answer = document.querySelector('input[name="q1"]:checked');
+  let result = document.getElementById('result');
+  if (!answer) {
+    result.innerHTML = "Please select an option.";
+    result.style.color = "red";
+    return;
+  }
+  if (answer.value === "c") {
+    result.innerHTML = "Correct! Always verify with IT first.";
+    result.style.color = "green";
+  } else {
+    result.innerHTML = "Incorrect. Never click without verifying.";
+    result.style.color = "red";
+  }
+}
+</script>
+
+{% endblock %}

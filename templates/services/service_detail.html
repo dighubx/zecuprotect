@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% block title %}{{ service.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+  .hero-banner {
+    padding: 100px 0;
+    color: #0b0f2f;
+    background: linear-gradient(rgba(255,255,255,0.96), rgba(255,255,255,0.97)),
+      url("{% if service.hero_image %}{{ service.hero_image.url }}{% else %}/static/images/default-service.jpg{% endif %}") no-repeat center center/cover;
+    text-align: center;
+  }
+
+  .hero-banner h1 {
+    font-weight: 700;
+    font-size: 48px;
+  }
+
+  .hero-banner p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 20px auto 0;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #0b0f2f;
+    border-left: 4px solid #f36f21;
+    padding-left: 15px;
+  }
+
+  .service-feature {
+    background: #f5f7fb;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e3e7ed;
+    transition: all 0.3s;
+  }
+
+  .service-feature:hover {
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .step-box {
+    background: #ffffff;
+    border-left: 4px solid #f36f21;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .faq-question {
+    background: #f9f9fb;
+    border: 1px solid #e3e7ed;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .btn-download {
+    background: #f36f21;
+    color: white;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+  }
+
+  .dflip {
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    max-width: 100%;
+    margin: auto;
+  }
+
+  .btn-outline-primary {
+    border-radius: 50px;
+    padding: 10px 30px;
+    font-weight: 600;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-banner">
+  <div class="container">
+    <h1>{{ service.title }}</h1>
+    <p>{{ service.short_description }}</p>
+  </div>
+</div>
+
+{% if service.brochure_pdf %}
+<section class="container my-5">
+  <h3 class="text-center section-title">Download Our Premium Brochure</h3>
+
+  <!-- Desktop Flipbook with fallback -->
+<div class="d-none d-md-block text-center">
+  <div class="dflip" 
+       data-source="{{ service.brochure_pdf.url }}" 
+       data-backgroundcolor="#f5f5f5"
+       data-width="800" 
+       data-height="500" 
+       data-shadow="true"
+       data-webgl="true">
+  </div>
+
+  <!-- Fallback button in case flipbook fails -->
+  <noscript>
+    <a href="{{ service.brochure_pdf.url }}" class="btn btn-outline-primary mt-4" target="_blank">
+      View PDF Brochure
+    </a>
+  </noscript>
+
+  <div id="flipbookFallback" class="mt-4" style="display: none;">
+    <a href="{{ service.brochure_pdf.url }}" class="btn btn-outline-primary" target="_blank">
+      View PDF Brochure
+    </a>
+  </div>
+</div>
+</section>
+{% endif %}
+
+<div class="container py-5">
+  <div class="row mb-5">
+    <div class="col-md-12">
+      <h2 class="section-title">What We Offer</h2>
+      <p>{{ service.long_description|linebreaks }}</p>
+    </div>
+  </div>
+
+  {% if service.features.all %}
+  <div class="row mb-5">
+    <div class="col-md-12">
+      <h2 class="section-title">Key Features</h2>
+      <div class="row">
+        {% for feature in service.features.all %}
+        <div class="col-md-4">
+          <div class="service-feature h-100">
+            <i class="fas fa-check-circle me-2 text-success"></i> {{ feature.title }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if service.steps.all %}
+  <div class="row mb-5">
+    <div class="col-md-12">
+      <h2 class="section-title">Our Process</h2>
+      {% for step in service.steps.all %}
+      <div class="step-box">
+        <h5><strong>Step {{ step.step_number }}:</strong> {{ step.title }}</h5>
+        <p class="mb-0">{{ step.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if service.faqs.all %}
+  <div class="row">
+    <div class="col-md-12">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="accordion" id="faqAccordion">
+        {% for faq in service.faqs.all %}
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+            <button class="accordion-button collapsed faq-question" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ forloop.counter }}">
+              {{ faq.question }}
+            </button>
+          </h2>
+          <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              {{ faq.answer|linebreaks }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Contact CTA Button -->
+
+<section class="py-5" style="background-color: #0b0f2f;">
+  <div class="container text-center text-white">
+    <h2 class="fw-bold mb-3"> Contact Us About This Service {{ service.title }}</h2>
+    <p class="mb-4 text-light">
+        Have questions about this service or need a custom security solution? Fill out the form and our cybersecurity advisors will get in touch with you shortly.
+    </p>
+    <a href="#" class="btn btn-warning btn-lg px-5 rounded-pill text-dark fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#contactModal">
+      Contact Us About This Service
+    </a>
+  </div>
+</section>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 rounded-4 shadow-sm">
+      <div class="modal-header border-bottom-0 px-4 pt-4">
+        <h5 class="modal-title fw-semibold" id="contactModalLabel">
+          Get in Touch About: <span class="text-primary">{{ service.title }}</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="post" action="{% url 'service_contact' %}">
+        {% csrf_token %}
+        <div class="modal-body px-4 pb-0">
+          <input type="hidden" name="service_title" value="{{ service.title }}">
+
+          <p class="text-muted mb-4">
+            Looking to know more about our <strong>{{ service.title }}</strong> service? Fill out the form and our cybersecurity experts will get back to you shortly.
+          </p>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Your Name</label>
+            <input type="text" class="form-control shadow-sm rounded-3" name="name" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Your Email</label>
+            <input type="email" class="form-control shadow-sm rounded-3" name="email" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Your Message</label>
+            <textarea class="form-control shadow-sm rounded-3" name="message" rows="4" required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
+          <button type="submit" class="btn px-4 py-2 text-white fw-semibold rounded-pill" style="background-color: #f36f21;">
+            Send Message
+          </button>
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2" data-bs-dismiss="modal">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const flipbookEl = document.querySelector(".dflip");
+    const fallbackEl = document.getElementById("flipbookFallback");
+
+    if (flipbookEl && typeof DFLIP !== 'undefined') {
+      try {
+        new DFLIP(flipbookEl);
+      } catch (e) {
+        if (fallbackEl) fallbackEl.style.display = "block";
+      }
+    } else {
+      if (fallbackEl) fallbackEl.style.display = "block";
+    }
+  });
+</script>
+  
+{% endblock %}

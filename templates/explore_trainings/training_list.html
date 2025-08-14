@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+
+  .hero {
+    background: linear-gradient(180deg, #ffffff 50%, #002f50 100%);
+    padding: 6rem 1rem 4rem;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 600;
+    max-width: 720px;
+    margin: 0 auto 1rem;
+    color: #1e293b;
+  }
+
+  .hero p {
+    font-size: 1.125rem;
+    max-width: 540px;
+    margin: 0 auto 2rem;
+    color: #475569;
+  }
+
+  .btn-hero {
+    padding: 0.75rem 2rem;
+    background-color: #f36f21;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-hero:hover {
+    background-color: #d85e14;
+  }
+
+  #trainings {
+    background-color: #f9fafb;
+    padding: 4rem 1rem;
+  }
+
+  .trainings-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .trainings-title {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    color: #1e293b;
+    margin-bottom: 3rem;
+  }
+
+  .card {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-img-top {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+  }
+
+  .card-meta {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+  }
+
+  .price {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .price.free {
+    color: #10b981;
+  }
+
+  .price.paid {
+    color: #ef4444;
+  }
+
+  .btn-custom {
+    margin-top: 1rem;
+    background-color: #f36f21;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .btn-custom:hover {
+    background-color: #d85e14;
+  }
+</style>
+{% endblock %}
+
+{% block navbar %}
+  {% include 'partials/individual_nav.html' %}
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Cybersecurity Awareness Starts with People</h1>
+  <p>Train your team with interactive simulations of real-world cyber threats.</p>
+  <button class="btn-hero" onclick="location.href='#trainings'">Browse Trainings</button>
+</section>
+
+<section id="trainings">
+  <div class="trainings-container">
+    <h2 class="trainings-title">Be Cyber-Smart: Learn to Detect, Prevent, and Defend</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      {% for training in trainings %}
+      <div class="col">
+        <div class="card h-100">
+          <img src="{{ training.thumbnail.url }}" alt="{{ training.title }}" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">{{ training.title }}</h5>
+            <p class="card-text">{{ training.description|truncatewords:20 }}</p>
+            <div class="card-meta"><strong>Language:</strong> {{ training.get_language_display }}</div>
+            <div class="card-meta"><strong>Level:</strong> {{ training.get_level_display }}</div>
+            <div class="card-meta"><strong>Duration:</strong> {{ training.duration }}</div>
+            <p class="price {% if training.is_paid %}paid{% else %}free{% endif %}">
+              {% if training.is_paid %}
+                ₹{{ training.price }}
+              {% else %}
+                Free
+              {% endif %}
+            </p>
+            <a href="{% url 'training_detail' slug=training.slug %}" class="btn-custom">View Details</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p style="font-size:1.1rem; color:#64748b;">No trainings available right now. Please check back later.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

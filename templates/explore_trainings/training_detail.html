@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block navbar %}
+  {% include 'partials/individual_nav.html' %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f9fafb;
+    color: #1e293b;
+  }
+
+  .training-hero {
+    background: #f3f4f6;
+    padding: 3rem 1rem 2.5rem;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .training-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+  }
+
+  .training-hero .badge {
+    background-color: #e2e8f0;
+    color: #334155;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 9999px;
+    margin: 0 0.3rem;
+    font-weight: 500;
+  }
+
+  .training-content-wrapper {
+    background-color: #ffffff;
+    padding: 4rem 1rem;
+  }
+
+  .training-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .training-box {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+  }
+
+  .training-thumbnail img {
+    width: 100%;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    object-fit: cover;
+  }
+
+  .training-info {
+    padding: 2rem;
+  }
+
+  .training-info h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #1e293b;
+  }
+
+  .info-item {
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    color: #475569;
+  }
+
+  .price-box {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .price-box.free {
+    color: #10b981;
+  }
+
+  .price-box.paid {
+    color: #ef4444;
+  }
+
+  .enroll-btn {
+    margin-top: 1.5rem;
+    background-color: #f36f21;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+    width: 100%;
+  }
+
+  .enroll-btn:hover {
+    background-color: #d85e14;
+  }
+
+  .preview-section,
+  .description-section {
+    background-color: #f9fafb;
+    border-radius: 1rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .preview-section h3,
+  .description-section h3 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #1e293b;
+  }
+
+  .description-section p {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.7;
+  }
+
+  iframe {
+    width: 100%;
+    height: 420px;
+    border-radius: 0.75rem;
+    border: none;
+  }
+
+  @media (max-width: 768px) {
+    .training-hero h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="training-hero">
+  <h1>{{ training.title }}</h1>
+  <p>
+    <span class="badge">{{ training.get_level_display }}</span>
+    <span class="badge">{{ training.get_language_display }}</span>
+    <span class="badge">Duration: {{ training.duration }}</span>
+  </p>
+</section>
+
+<section class="training-content-wrapper">
+  <div class="training-content">
+    <div class="row training-box">
+      <div class="col-md-6 training-thumbnail">
+        <img src="{{ training.thumbnail.url }}" alt="{{ training.title }}">
+      </div>
+      <div class="col-md-6 training-info">
+        <h4>Training Information</h4>
+        <div class="info-item"><strong>Level:</strong> {{ training.get_level_display }}</div>
+        <div class="info-item"><strong>Language:</strong> {{ training.get_language_display }}</div>
+        <div class="info-item"><strong>Duration:</strong> {{ training.duration }}</div>
+
+        <div class="price-box {% if training.is_paid %}paid{% else %}free{% endif %}">
+          {% if training.is_paid %}
+            ₹{{ training.price }}
+          {% else %}
+            Free Training
+          {% endif %}
+        </div>
+
+        {% if not is_enrolled %}
+        <form method="post" action="{% url 'enroll_in_training' slug=training.slug %}">
+          {% csrf_token %}
+          <button type="submit" class="enroll-btn">Enroll Now</button>
+        </form>
+        {% else %}
+        <p class="text-success mt-4">You're already enrolled in this training.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if training.video_preview_url %}
+    <div class="preview-section">
+      <h3>Preview Video</h3>
+      <iframe src="{{ training.video_preview_url }}" allowfullscreen></iframe>
+    </div>
+    {% endif %}
+
+    <div class="description-section">
+      <h3>About This Training</h3>
+      <p>{{ training.description|linebreaks }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
